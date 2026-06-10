@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirana Detective AI — Invoice Auditor</title>
+  <style>
+    /* ── Design Tokens ─────────────────────────────────────── */
+    :root {
+      --color-primary:    #1a1a2e;
+      --color-card:       #16213e;
+      --color-border:     #0f3460;
+      --color-accent:     #e94560;
+      --color-success:    #0f9b58;
+      --color-warning:    #f0a500;
+      --color-info:       #4a90d9;
+      --color-text:       #e0e0e0;
+      --color-muted:      #8888a8;
+      --color-input-bg:   #0d1b2a;
+      --font-size-rupee:  32px;
+      --container-max:    480px;
+      --radius:           10px;
+      --radius-sm:        6px;
+      --transition:       0.2s ease;
+    }
+
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background: var(--color-primary);
+      color: var(--color-text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--color-info); text-decoration: none; }
+
+    /* ── Header ────────────────────────────────────────────── */
+    .app-header {
+      background: var(--color-card);
+      border-bottom: 1px solid var(--color-border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-logo { font-size: 1.5rem; }
+    .app-title { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+    .app-sub   { font-size: 0.75rem; color: var(--color-muted); margin-top: 1px; }
+    .models-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .badge-loaded  { background: rgba(15,155,88,0.18); color: var(--color-success); border: 1px solid var(--color-success); }
+    .badge-loading { background: rgba(240,165,0,0.15); color: var(--color-warning);  border: 1px solid var(--color-warning); }
+
+    /* ── Main layout ───────────────────────────────────────── */
+    .main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+    }
+
+    /* ── Screen transitions ────────────────────────────────── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ── Card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 14px;
+    }
+
+    /* ── Dropzone ──────────────────────────────────────────── */
+    .dropzone {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      position: relative;
+    }
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--color-info);
+      background: rgba(74,144,217,0.06);
+    }
+    .dropzone.has-file {
+      border-color: var(--color-success);
+      background: rgba(15,155,88,0.06);
+    }
+    .dropzone input[type=file] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .dropzone-icon { font-size: 2.4rem; margin-bottom: 8px; }
+    .dropzone-label { font-size: 0.95rem; color: var(--color-text); margin-bottom: 4px; }
+    .dropzone-hint  { font-size: 0.75rem; color: var(--color-muted); }
+    .dropzone-filename {
+      margin-top: 10px; font-size: 0.85rem;
+      color: var(--color-success); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ── Photo grid ────────────────────────────────────────── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .photo-thumb {
+      aspect-ratio: 1;
+      background: var(--color-input-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .photo-thumb img   { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-thumb .del  {
+      position: absolute; top: 2px; right: 2px;
+      background: rgba(0,0,0,0.7); color: #fff;
+      border: none; border-radius: 50%; width: 18px; height: 18px;
+      font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-add {
+      aspect-ratio: 1;
+      background: var(--color-input-bg);
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--color-muted); font-size: 1.4rem;
+      transition: border-color var(--transition), color var(--transition);
+      position: relative;
+    }
+    .photo-add:hover { border-color: var(--color-info); color: var(--color-info); }
+    .photo-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    /* ── Form elements ─────────────────────────────────────── */
+    label.field-label {
+      display: block; font-size: 0.8rem;
+      color: var(--color-muted); margin-bottom: 6px; font-weight: 600;
+    }
+    input[type=text] {
+      width: 100%;
+      background: var(--color-input-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    input[type=text]:focus { border-color: var(--color-info); }
+    input[type=text]::placeholder { color: var(--color-muted); }
+
+    .field-error { font-size: 0.78rem; color: var(--color-accent); margin-top: 5px; min-height: 18px; }
+
+    /* ── Buttons ───────────────────────────────────────────── */
+    .btn {
+      display: block; width: 100%;
+      padding: 14px 20px;
+      border: none; border-radius: var(--radius);
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: opacity var(--transition), transform var(--transition);
+      letter-spacing: 1px;
+    }
+    .btn:hover:not(:disabled)  { opacity: 0.88; transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--color-accent); color: #fff; }
+    .btn-success { background: var(--color-success); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-border);
+      color: var(--color-text);
+    }
+
+    /* ── Progress screen ───────────────────────────────────── */
+    #screen-progress .card { text-align: center; }
+    .progress-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .progress-sub   { font-size: 0.8rem; color: var(--color-muted); margin-bottom: 24px; }
+
+    .spinner {
+      width: 44px; height: 44px;
+      border: 3px solid var(--color-border);
+      border-top-color: var(--color-info);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .agent-list { text-align: left; }
+    .agent-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+      transition: opacity 0.3s;
+    }
+    .agent-item:last-child { border-bottom: none; }
+    .agent-icon {
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; flex-shrink: 0;
+    }
+    .agent-icon.pending  { color: var(--color-muted); }
+    .agent-icon.running  { color: var(--color-info); animation: pulse 1.2s ease-in-out infinite; }
+    .agent-icon.done     { color: var(--color-success); }
+    .agent-icon.skipped  { color: var(--color-muted); opacity: 0.5; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .agent-name { flex: 1; font-size: 0.9rem; }
+    .agent-msg  { font-size: 0.75rem; color: var(--color-muted); }
+    .agent-time { font-size: 0.75rem; color: var(--color-muted); white-space: nowrap; }
+
+    .current-msg {
+      margin-top: 18px; padding: 10px 14px;
+      background: rgba(74,144,217,0.1);
+      border-left: 3px solid var(--color-info);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem; color: var(--color-text);
+      min-height: 40px;
+    }
+
+    /* ── Results screen ────────────────────────────────────── */
+    .leakage-hero {
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .leakage-hero.danger { background: rgba(233,69,96,0.12); border: 1px solid rgba(233,69,96,0.35); }
+    .leakage-hero.safe   { background: rgba(15,155,88,0.1);  border: 1px solid rgba(15,155,88,0.35); }
+    .rupee-amount {
+      font-size: var(--font-size-rupee);
+      font-weight: 800; line-height: 1;
+      margin-bottom: 6px;
+    }
+    .rupee-amount.danger { color: var(--color-accent); }
+    .rupee-amount.safe   { color: var(--color-success); }
+    .hero-label { font-size: 0.85rem; color: var(--color-muted); font-weight: 600; }
+
+    /* Flag cards */
+    .flag-card {
+      border-radius: var(--radius-sm);
+      border-left: 4px solid;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--color-input-bg);
+    }
+    .flag-card.price_anomaly    { border-color: var(--color-accent); }
+    .flag-card.delivery_shortage{ border-color: var(--color-accent); }
+    .flag-card.duplicate_charge { border-color: var(--color-warning); }
+    .flag-card.gst_mismatch     { border-color: var(--color-warning); }
+    .flag-card.duplicate_invoice{ border-color: var(--color-accent); }
+
+    .flag-header { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .flag-badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 7px; border-radius: 20px; text-transform: uppercase;
+    }
+    .flag-badge.price_anomaly     { background: rgba(233,69,96,0.2);  color: var(--color-accent); }
+    .flag-badge.delivery_shortage { background: rgba(233,69,96,0.2);  color: var(--color-accent); }
+    .flag-badge.duplicate_charge  { background: rgba(240,165,0,0.2);  color: var(--color-warning); }
+    .flag-badge.gst_mismatch      { background: rgba(240,165,0,0.2);  color: var(--color-warning); }
+    .flag-badge.duplicate_invoice { background: rgba(233,69,96,0.2);  color: var(--color-accent); }
+
+    .flag-product { font-size: 0.9rem; font-weight: 600; }
+    .flag-amount  { margin-left: auto; font-size: 0.9rem; font-weight: 700; color: var(--color-accent); }
+    .flag-desc    { font-size: 0.78rem; color: var(--color-muted); }
+
+    /* Action items */
+    .action-list { list-style: none; counter-reset: action-counter; }
+    .action-list li {
+      counter-increment: action-counter;
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.88rem; line-height: 1.5;
+    }
+    .action-list li:last-child { border-bottom: none; }
+    .action-num {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--color-border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; color: var(--color-muted);
+      content: counter(action-counter);
+    }
+
+    /* Invoice meta */
+    .meta-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; font-size: 0.8rem;
+    }
+    .meta-item { }
+    .meta-key  { color: var(--color-muted); margin-bottom: 2px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    .meta-val  { font-weight: 600; }
+
+    /* ── Error / info banners ───────────────────────────────── */
+    .banner {
+      border-radius: var(--radius-sm); padding: 10px 14px;
+      font-size: 0.85rem; margin-bottom: 14px;
+      display: none;
+    }
+    .banner.error   { background: rgba(233,69,96,0.1); border: 1px solid var(--color-accent); color: var(--color-accent); display: block; }
+    .banner.info    { background: rgba(74,144,217,0.1); border: 1px solid var(--color-info);   color: var(--color-info); display: block; }
+    .banner.warning { background: rgba(240,165,0,0.1);  border: 1px solid var(--color-warning); color: var(--color-warning); display: block; }
+
+    /* ── Utility ────────────────────────────────────────────── */
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .text-muted { color: var(--color-muted); font-size: 0.8rem; }
+    .section-title {
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--color-muted); margin-bottom: 10px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 360px) {
+      .card { padding: 16px; }
+      .photo-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="app-header">
+  <span class="app-logo">🕵️</span>
+  <div>
+    <div class="app-title">Kirana Detective</div>
+    <div class="app-sub">AI Invoice Auditor for Kirana Stores</div>
+  </div>
+  <span class="models-badge badge-loading" id="modelsBadge">Loading models…</span>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- Screen 1: Upload                                        -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <div class="screen active" id="screen-upload">
+
+      <div id="globalBanner" class="banner"></div>
+
+      <!-- Invoice Upload -->
+      <div class="card">
+        <div class="card-title">Step 1 — Invoice</div>
+        <div class="dropzone" id="invoiceDrop">
+          <input type="file" id="invoiceInput" accept="image/jpeg,image/png,image/webp,application/pdf">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-label">Drop invoice or tap to upload</div>
+          <div class="dropzone-hint">JPEG · PNG · WEBP · PDF &nbsp;·&nbsp; Max 20 MB</div>
+          <div class="dropzone-filename" id="invoiceFilename"></div>
+        </div>
+        <div class="field-error" id="invoiceError"></div>
+      </div>
+
+      <!-- Delivery Photos (optional) -->
+      <div class="card">
+        <div class="card-title">Step 2 — Delivery Photos <span class="text-muted">(optional)</span></div>
+        <div class="photo-grid" id="photoGrid">
+          <!-- thumbs inserted here -->
+          <div class="photo-add" id="photoAdd" title="Add photo">
+            <span>＋</span>
+            <input type="file" id="photoInput" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="field-error" id="photoError"></div>
+        <div class="text-muted">Up to 5 delivery photos. Used to detect quantity shortages.</div>
+      </div>
+
+      <!-- Supplier Name -->
+      <div class="card">
+        <div class="card-title">Step 3 — Supplier <span class="text-muted">(optional)</span></div>
+        <label class="field-label" for="supplierName">Distributor / Supplier Name</label>
+        <input type="text" id="supplierName" placeholder="e.g. Ram Wholesale Traders">
+      </div>
+
+      <!-- Submit -->
+      <button class="btn btn-primary" id="runBtn" onclick="startAudit()">
+        RUN AUDIT ▶
+      </button>
+    </div><!-- /screen-upload -->
+
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- Screen 2: Progress                                      -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-progress">
+      <div class="card">
+        <div class="spinner"></div>
+        <div class="progress-title">Analysing Your Invoice</div>
+        <div class="progress-sub">Please wait — this takes 30–120 seconds on first run</div>
+
+        <div class="agent-list" id="agentList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="current-msg" id="currentMsg">Starting audit pipeline…</div>
+      </div>
+    </div><!-- /screen-progress -->
+
+
+    <!-- ══════════════════════════════════════════════════════ -->
+    <!-- Screen 3: Results                                       -->
+    <!-- ══════════════════════════════════════════════════════ -->
+    <div class="screen" id="screen-results">
+
+      <!-- Leakage hero -->
+      <div id="leakageHero" class="leakage-hero"></div>
+
+      <!-- Anomaly flags -->
+      <div id="flagsSection" style="display:none">
+        <div class="section-title">Anomalies Found</div>
+        <div id="flagCards"></div>
+      </div>
+
+      <!-- Action items -->
+      <div class="card mt-16" id="actionsCard" style="display:none">
+        <div class="card-title">Action Items</div>
+        <ol class="action-list" id="actionList"></ol>
+      </div>
+
+      <!-- Invoice metadata -->
+      <div class="card mt-16">
+        <div class="card-title">Invoice Details</div>
+        <div class="meta-grid" id="metaGrid"></div>
+      </div>
+
+      <!-- Info notices -->
+      <div id="skippedNotice" class="banner" style="display:none"></div>
+      <div id="unexpectedNotice" class="banner" style="display:none"></div>
+
+      <button class="btn btn-outline mt-16" onclick="resetToUpload()">
+        ↩ NEW AUDIT
+      </button>
+    </div><!-- /screen-results -->
+
+  </div>
+</main>
+
+<script>
+// ── State ────────────────────────────────────────────────────
+const AGENTS = [
+  { id: "Invoice_Extractor",   label: "Invoice Extractor",    stage: "extracting"       },
+  { id: "Product_Matcher",     label: "Product Matcher",      stage: "normalising"      },
+  { id: "Pricing_Agent",       label: "Pricing Agent",        stage: "checking_prices"  },
+  { id: "Visual_Counter",      label: "Visual Counter",       stage: "counting_products"},
+  { id: "Reconciliation_Agent",label: "Reconciliation Agent", stage: "reconciling"      },
+  { id: "Savings_Agent",       label: "Savings Agent",        stage: "generating_report"},
+];
+
+let invoiceFile  = null;
+let deliveryPhotos = [];   // Array of File objects
+let modelsReady  = false;
+
+// ── Init ─────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildAgentList();
+  pollHealth();
+  initDropzone();
+  initPhotoInput();
+});
+
+// ── Health polling ───────────────────────────────────────────
+async function pollHealth() {
+  try {
+    const r = await fetch('/api/health');
+    const d = await r.json();
+    const badge = document.getElementById('modelsBadge');
+    if (d.models_loaded) {
+      badge.textContent = 'Models Ready';
+      badge.className   = 'models-badge badge-loaded';
+      modelsReady = true;
+    } else {
+      badge.textContent = 'Loading models…';
+      setTimeout(pollHealth, 5000);
+    }
+  } catch {
+    setTimeout(pollHealth, 8000);
+  }
+}
+
+// ── Agent list ───────────────────────────────────────────────
+function buildAgentList() {
+  const list = document.getElementById('agentList');
+  list.innerHTML = '';
+  AGENTS.forEach(a => {
+    list.innerHTML += `
+      <div class="agent-item" id="agent-${a.id}">
+        <span class="agent-icon pending" id="icon-${a.id}">○</span>
+        <div class="agent-name" id="name-${a.id}">${a.label}</div>
+        <span class="agent-time" id="time-${a.id}"></span>
+      </div>`;
+  });
+}
+
+function setAgentStatus(agentId, status, durationMs) {
+  const icon = document.getElementById(`icon-${agentId}`);
+  const time = document.getElementById(`time-${agentId}`);
+  if (!icon) return;
+  icon.className = `agent-icon ${status}`;
+  if (status === 'running') icon.textContent = '⟳';
+  else if (status === 'done')    icon.textContent = '✓';
+  else if (status === 'skipped') icon.textContent = '–';
+  else icon.textContent = '○';
+  if (durationMs && status === 'done') {
+    time.textContent = durationMs >= 1000
+      ? `${(durationMs/1000).toFixed(1)}s`
+      : `${durationMs}ms`;
+  }
+}
+
+// ── Dropzone ─────────────────────────────────────────────────
+function initDropzone() {
+  const drop  = document.getElementById('invoiceDrop');
+  const input = document.getElementById('invoiceInput');
+
+  input.addEventListener('change', e => selectInvoice(e.target.files[0]));
+
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+  drop.addEventListener('dragleave', ()  => drop.classList.remove('drag-over'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    drop.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) selectInvoice(e.dataTransfer.files[0]);
+  });
+}
+
+function selectInvoice(file) {
+  if (!file) return;
+  const err = validateInvoiceFile(file);
+  if (err) { showFieldError('invoiceError', err); return; }
+  invoiceFile = file;
+  showFieldError('invoiceError', '');
+  const drop = document.getElementById('invoiceDrop');
+  drop.classList.add('has-file');
+  document.getElementById('invoiceFilename').textContent = '✓ ' + file.name;
+}
+
+function validateInvoiceFile(file) {
+  const allowed = ['image/jpeg','image/png','image/webp','application/pdf'];
+  if (!allowed.includes(file.type)) return 'Unsupported format. Use JPEG, PNG, WEBP or PDF.';
+  if (file.size > 20 * 1024 * 1024) return 'File too large. Maximum size is 20 MB.';
+  return null;
+}
+
+// ── Photo picker ──────────────────────────────────────────────
+function initPhotoInput() {
+  const input = document.getElementById('photoInput');
+  input.addEventListener('change', e => {
+    const files = Array.from(e.target.files);
+    const remaining = 5 - deliveryPhotos.length;
+    files.slice(0, remaining).forEach(addPhoto);
+    input.value = '';
+  });
+}
+
+function addPhoto(file) {
+  if (deliveryPhotos.length >= 5) {
+    showFieldError('photoError', 'Maximum 5 delivery photos allowed.');
+    return;
+  }
+  deliveryPhotos.push(file);
+  renderPhotoGrid();
+  showFieldError('photoError', '');
+}
+
+function removePhoto(idx) {
+  deliveryPhotos.splice(idx, 1);
+  renderPhotoGrid();
+}
+
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  // Remove existing thumbs (keep the add button)
+  grid.innerHTML = '';
+  deliveryPhotos.forEach((f, i) => {
+    const url = URL.createObjectURL(f);
+    grid.innerHTML += `
+      <div class="photo-thumb">
+        <img src="${url}" alt="Photo ${i+1}">
+        <button class="del" onclick="removePhoto(${i})" title="Remove">×</button>
+      </div>`;
+  });
+  if (deliveryPhotos.length < 5) {
+    grid.innerHTML += `
+      <div class="photo-add" title="Add photo">
+        <span>＋</span>
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoInput(this)">
+      </div>`;
+  }
+}
+
+function handlePhotoInput(input) {
+  const files = Array.from(input.files);
+  const remaining = 5 - deliveryPhotos.length;
+  files.slice(0, remaining).forEach(addPhoto);
+  input.value = '';
+}
+
+// ── Audit flow ────────────────────────────────────────────────
+async function startAudit() {
+  clearErrors();
+
+  if (!invoiceFile) {
+    showFieldError('invoiceError', 'Please upload an invoice image or PDF.');
+    return;
+  }
+
+  const invoiceErr = validateInvoiceFile(invoiceFile);
+  if (invoiceErr) { showFieldError('invoiceError', invoiceErr); return; }
+
+  document.getElementById('runBtn').disabled = true;
+  showScreen('progress');
+  buildAgentList(); // reset agent statuses
+
+  const formData = new FormData();
+  formData.append('invoice_file', invoiceFile);
+  deliveryPhotos.forEach(f => formData.append('delivery_photos', f));
+  formData.append('supplier_name', document.getElementById('supplierName').value.trim());
+
+  try {
+    const response = await fetch('/api/audit', { method: 'POST', body: formData });
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Server error ${response.status}: ${text}`);
+    }
+
+    const reader  = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer    = '';
+    let currentAgent = null;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); // keep partial line
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        let event;
+        try { event = JSON.parse(line.slice(6)); } catch { continue; }
+
+        if (event.type === 'progress') {
+          // Mark previous running agent done
+          if (currentAgent && currentAgent !== event.agent_name) {
+            setAgentStatus(currentAgent, 'done', 0);
+          }
+          // Mark current agent running
+          if (event.agent_name) {
+            currentAgent = event.agent_name;
+            if (event.duration_ms > 0) {
+              setAgentStatus(event.agent_name, 'done', event.duration_ms);
+              currentAgent = null;
+            } else {
+              setAgentStatus(event.agent_name, 'running', 0);
+            }
+          }
+          document.getElementById('currentMsg').textContent = event.message || '';
+
+        } else if (event.type === 'result') {
+          // Mark all remaining agents done/skipped
+          AGENTS.forEach(a => {
+            const el = document.getElementById(`icon-${a.id}`);
+            if (el && el.textContent === '○') setAgentStatus(a.id, 'skipped', 0);
+          });
+          renderResults(event.report);
+          showScreen('results');
+
+        } else if (event.type === 'error') {
+          showGlobalError(event.message || 'An error occurred during audit.');
+          showScreen('upload');
+          document.getElementById('runBtn').disabled = false;
+        }
+      }
+    }
+  } catch (err) {
+    showGlobalError('Network error: ' + err.message);
+    showScreen('upload');
+    document.getElementById('runBtn').disabled = false;
+  }
+}
+
+// ── Results rendering ─────────────────────────────────────────
+function formatRupees(amount) {
+  return '₹' + Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+const FLAG_LABELS = {
+  price_anomaly:    'Price Anomaly',
+  delivery_shortage:'Delivery Shortage',
+  duplicate_charge: 'Duplicate Charge',
+  gst_mismatch:     'GST Mismatch',
+  duplicate_invoice:'Duplicate Invoice',
+};
+
+function renderResults(report) {
+  // Hero
+  const hero  = document.getElementById('leakageHero');
+  const total = report.total_leakage_inr || 0;
+  if (total > 0) {
+    hero.className = 'leakage-hero danger';
+    hero.innerHTML = `
+      <div class="rupee-amount danger">${formatRupees(total)}</div>
+      <div class="hero-label">Total Leakage Detected</div>`;
+  } else {
+    hero.className = 'leakage-hero safe';
+    hero.innerHTML = `
+      <div class="rupee-amount safe">✓ ₹0.00</div>
+      <div class="hero-label">Invoice Passed All Checks</div>`;
+  }
+
+  // Flags
+  const flags    = report.anomaly_flags || [];
+  const flagsSec = document.getElementById('flagsSection');
+  const flagCards= document.getElementById('flagCards');
+  if (flags.length > 0) {
+    flagsSec.style.display = 'block';
+    flagCards.innerHTML = flags.map(f => `
+      <div class="flag-card ${f.flag_type}">
+        <div class="flag-header">
+          <span class="flag-badge ${f.flag_type}">${FLAG_LABELS[f.flag_type] || f.flag_type}</span>
+          <span class="flag-product">${escHtml(f.product_name || f.product_id || '')}</span>
+          ${f.amount_inr > 0 ? `<span class="flag-amount">${formatRupees(f.amount_inr)}</span>` : ''}
+        </div>
+        <div class="flag-desc">${escHtml(f.description || '')}</div>
+      </div>`).join('');
+  } else {
+    flagsSec.style.display = 'none';
+  }
+
+  // Action items
+  const actions = report.action_items || [];
+  const actCard  = document.getElementById('actionsCard');
+  const actList  = document.getElementById('actionList');
+  if (actions.length > 0) {
+    actCard.style.display = 'block';
+    actList.innerHTML = actions.map((a, i) => `
+      <li>
+        <span class="action-num">${i + 1}</span>
+        <span>${escHtml(a)}</span>
+      </li>`).join('');
+  } else {
+    actCard.style.display = 'none';
+  }
+
+  // Meta
+  const meta = document.getElementById('metaGrid');
+  meta.innerHTML = `
+    <div class="meta-item"><div class="meta-key">Invoice #</div><div class="meta-val">${escHtml(report.invoice_number || '—')}</div></div>
+    <div class="meta-item"><div class="meta-key">Supplier</div><div class="meta-val">${escHtml(report.supplier || '—')}</div></div>
+    <div class="meta-item"><div class="meta-key">Date</div><div class="meta-val">${escHtml(report.date || '—')}</div></div>
+    <div class="meta-item"><div class="meta-key">Flags Found</div><div class="meta-val">${flags.length}</div></div>`;
+
+  // Skipped checks notice
+  const skipped = (report.skipped_price_checks || 0) + (report.skipped_gst_checks || 0);
+  const skipEl  = document.getElementById('skippedNotice');
+  if (skipped > 0) {
+    skipEl.className = 'banner warning';
+    skipEl.textContent = `${skipped} check(s) were skipped (products not matched to catalogue).`;
+  } else {
+    skipEl.style.display = 'none';
+  }
+
+  // Unexpected deliveries
+  const unexpected = report.unexpected_deliveries || [];
+  const unexpEl    = document.getElementById('unexpectedNotice');
+  if (unexpected.length > 0) {
+    unexpEl.className = 'banner info';
+    unexpEl.textContent = `Unexpected products in delivery photos not found on invoice: ${unexpected.join(', ')}.`;
+  } else {
+    unexpEl.style.display = 'none';
+  }
+}
+
+// ── Screen switching ──────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+}
+
+function resetToUpload() {
+  invoiceFile    = null;
+  deliveryPhotos = [];
+
+  document.getElementById('invoiceDrop').classList.remove('has-file');
+  document.getElementById('invoiceFilename').textContent = '';
+  document.getElementById('invoiceInput').value = '';
+  document.getElementById('supplierName').value = '';
+  renderPhotoGrid();
+  clearErrors();
+  buildAgentList();
+  document.getElementById('runBtn').disabled = false;
+  document.getElementById('currentMsg').textContent = 'Starting audit pipeline…';
+
+  showScreen('upload');
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = msg;
+}
+function clearErrors() {
+  ['invoiceError','photoError'].forEach(id => showFieldError(id, ''));
+  const gb = document.getElementById('globalBanner');
+  if (gb) { gb.className = 'banner'; gb.textContent = ''; }
+}
+function showGlobalError(msg) {
+  const gb = document.getElementById('globalBanner');
+  gb.className = 'banner error';
+  gb.textContent = msg;
+}
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+</script>
+</body>
+</html>
