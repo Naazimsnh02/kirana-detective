@@ -5,7 +5,7 @@ Pillow==11.2.1
 PyMuPDF==1.25.5
 numpy==2.2.5
 opencv-python-headless==4.11.0.86
-huggingface_hub==0.30.2
+huggingface_hub>=0.33.5
 datasets==3.6.0
 pydantic==2.11.4
 hypothesis==6.131.15
