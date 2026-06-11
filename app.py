@@ -106,7 +106,7 @@ def load_models() -> None:
         logger.info("Downloading text model (MiniCPM5-1B)…")
         text_model_path = hf_hub_download(
             repo_id="build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer",
-            filename="model.gguf",
+            filename="MiniCPM5-1B.Q4_K_M.gguf",
         )
         text_llm = Llama(
             model_path=text_model_path,
