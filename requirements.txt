@@ -9,6 +9,7 @@ opencv-python-headless==4.11.0.86
 huggingface_hub>=0.33.5
 transformers>=4.46.0
 accelerate>=0.26.0
+safetensors>=0.4.3
 datasets==3.6.0
 pydantic>=2.11.10,<2.12.6
 hypothesis==6.131.15

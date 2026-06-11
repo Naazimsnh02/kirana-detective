@@ -61,20 +61,45 @@ def load_models() -> None:
         import onnxruntime as ort
 
         logger.info("Downloading vision model (MiniCPM-V 4.6 merged)…")
+        import os
         import torch
         from transformers import AutoModel, AutoTokenizer
+        from huggingface_hub import snapshot_download
+        from safetensors.torch import load_file as safetensors_load
 
-        _VISION_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
+        _BASE_REPO = "openbmb/MiniCPM-V-4.6"
+        _MERGED_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
         _dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
         _device = "cuda" if torch.cuda.is_available() else "cpu"
+
+        # Load base model code (has .chat()) + fine-tuned weights from merged repo.
+        # save_pretrained() after PEFT merge doesn't copy custom modeling files,
+        # so the merged repo lacks .chat(); loading base code fixes this.
+        logger.info("Loading base model code from %s …", _BASE_REPO)
         _vision_model = AutoModel.from_pretrained(
-            _VISION_REPO,
+            _BASE_REPO,
             trust_remote_code=True,
             torch_dtype=_dtype,
             device_map=_device,
         )
+
+        logger.info("Loading fine-tuned weights from %s …", _MERGED_REPO)
+        merged_local = snapshot_download(_MERGED_REPO, token=_HF_TOKEN or None)
+        shard_files = sorted(
+            f for f in os.listdir(merged_local) if f.endswith(".safetensors")
+        )
+        if not shard_files:
+            raise RuntimeError(f"No .safetensors files found in {_MERGED_REPO}")
+        state_dict = {}
+        for sf in shard_files:
+            state_dict.update(safetensors_load(os.path.join(merged_local, sf), device="cpu"))
+        missing, unexpected = _vision_model.load_state_dict(state_dict, strict=False)
+        if unexpected:
+            logger.warning("Unexpected keys loading fine-tuned weights: %s", unexpected[:5])
+        logger.info("Fine-tuned weights loaded (%d keys, %d missing)", len(state_dict), len(missing))
+
         _vision_model.eval()
-        _vision_tokenizer = AutoTokenizer.from_pretrained(_VISION_REPO, trust_remote_code=True)
+        _vision_tokenizer = AutoTokenizer.from_pretrained(_MERGED_REPO, trust_remote_code=True)
         vision_llm = (_vision_model, _vision_tokenizer)
         logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
 
