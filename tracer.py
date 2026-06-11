@@ -15,6 +15,32 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _HF_DATASET_REPO = "build-small-hackathon/kirana-detective-traces"
+
+# Dataset card pushed once on first publish (ensures format:agent-traces tag is set)
+_DATASET_README = """\
+---
+license: mit
+language:
+  - en
+tags:
+  - agent-traces
+  - kirana-detective
+  - invoice-audit
+  - indian-fmcg
+format: agent-traces
+---
+
+# Kirana Detective — Runtime Audit Traces
+
+Per-audit agent execution traces from the Kirana Detective AI app.
+Each file records one full audit run: all six agents, their inputs,
+outputs, and timings.
+
+Trace format: one JSON object per file under `traces/`.
+
+- **Build traces** (Claude Code sessions): [build-small-hackathon/kirana-detective-build-traces](https://huggingface.co/datasets/build-small-hackathon/kirana-detective-build-traces)
+- **Space**: [build-small-hackathon/kirana-detective](https://huggingface.co/spaces/build-small-hackathon/kirana-detective)
+"""
 MAX_RETRIES = 3
 BACKOFF_BASE_SECONDS = 2  # sleeps 2s, 4s, 8s on successive failures
 
@@ -106,25 +132,44 @@ class AgentTracer:
         logger.error("Trace %s: all %d publish attempts failed; stored locally only", audit_run_id, MAX_RETRIES)
 
     def _publish_to_hf_hub(self, audit_run_id: str, entries: List[AgentTraceEntry]) -> None:
-        from huggingface_hub import HfApi
+        from huggingface_hub import HfApi, CommitOperationAdd
 
         if not self._hf_token:
             raise ValueError("HF_TOKEN not set — cannot publish trace")
 
+        api = HfApi(token=self._hf_token)
+
+        # Ensure the dataset repo exists with correct tags on first publish
+        api.create_repo(repo_id=_HF_DATASET_REPO, repo_type="dataset", exist_ok=True, private=False)
+
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         row = {
             "audit_run_id": audit_run_id,
-            "trace_json": json.dumps([e.__dict__ for e in entries], default=str),
-            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "timestamp": now,
+            "agents": [e.__dict__ for e in entries],
         }
-        # Exclude any fields that could contain PII or raw image bytes
-        content = (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
+        trace_content = (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
 
-        api = HfApi(token=self._hf_token)
-        api.upload_file(
-            path_or_fileobj=content,
-            path_in_repo=f"traces/{audit_run_id}.json",
+        operations = [
+            CommitOperationAdd(
+                path_in_repo=f"traces/{audit_run_id}.jsonl",
+                path_or_fileobj=trace_content,
+            ),
+        ]
+
+        # Push dataset README on every call (idempotent — ensures tag is always set)
+        operations.append(
+            CommitOperationAdd(
+                path_in_repo="README.md",
+                path_or_fileobj=_DATASET_README.encode("utf-8"),
+            )
+        )
+
+        api.create_commit(
             repo_id=_HF_DATASET_REPO,
             repo_type="dataset",
+            operations=operations,
+            commit_message=f"Add audit trace {audit_run_id[:8]}",
         )
 
 

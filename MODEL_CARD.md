@@ -56,7 +56,7 @@ Indian kirana store owners struggle to audit distributor invoices manually:
 | **Trainable Parameters** | 9,486,336 / 1,309,914,352 (0.72%) |
 | **Output Format** | Merged full weights (bfloat16) |
 | **Inference Runtime** | Transformers (`AutoModel`, `model.chat()`) |
-| **Hardware (Training)** | NVIDIA A10G, 22 GB VRAM, ~52 min |
+| **Hardware (Training)** | NVIDIA A10G, 22 GB VRAM, 51 min 50 sec (actual) |
 | **Repository** | [`build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged`](https://huggingface.co/build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged) |
 
 **Input Formats Supported**:
@@ -122,14 +122,24 @@ Indian kirana store owners struggle to audit distributor invoices manually:
 | **Task** | Object detection (product localization & counting) |
 | **Fine-tuning Method** | Supervised fine-tuning via Ultralytics |
 | **Training Data** | 3 Roboflow datasets merged (~11,400 images) |
-| **Output Format** | ONNX (15 MB, CPU/GPU compatible) |
+| **Output Format** | ONNX (opset 12, ~15 MB) + PyTorch checkpoint |
 | **Framework** | Ultralytics YOLOv8 |
-| **Hardware (Training)** | NVIDIA A10G, 22 GB VRAM, ~2 hours, 100 epochs |
+| **Hardware (Training)** | NVIDIA A10G, 100 epochs (60 + 40 resumed after restart) |
 | **Repository** | [`build-small-hackathon/yolo26n-indian-fmcg-detection`](https://huggingface.co/build-small-hackathon/yolo26n-indian-fmcg-detection) |
 
-**Classes**: Unified class list is built dynamically at training time by merging all three dataset vocabularies (deduped, insertion-order). The current merged dataset spans **30+ classes** across grocery staples, personal care, beverages, and packaged foods. See `class_names.json` on HF Hub for the exact list after training.
+**Classes**: Unified class list built dynamically by merging all three dataset vocabularies (insertion-order dedup). The merged dataset spans **1,831 classes** across grocery staples, personal care, beverages, and packaged foods. Full list in `class_names.json`.
 
-> **Pilot run note**: A previous single-dataset run (agentsk47 only, 10 classes) achieved mAP@50 = 0.993 / mAP@50-95 = 0.933 at epoch 65. Those metrics are superseded by the merged 3-dataset training now in progress.
+**Evaluation (merged 3-dataset run — final):**
+
+| Metric | Value |
+|---|---|
+| mAP50 (all classes) | **0.428** |
+| mAP50-95 (all classes) | **0.302** |
+| Total classes | 1,831 |
+| Validation images | 1,236 |
+| Validation instances | 13,443 |
+
+> **Pilot run note (superseded)**: A prior single-dataset run (agentsk47 only, 10 classes) achieved mAP@50 = 0.993 / mAP@50-95 = 0.933. Those metrics do not apply to the full merged model.
 
 **Datasets Merged**:
 1. [agentsk47/indian-grocery-object-detection](https://universe.roboflow.com/agentsk47/indian-grocery-object-detection-mfsnx) — v1, ~400 images, 10 classes
@@ -173,8 +183,8 @@ Each invoice includes:
 ### Installation
 
 ```bash
-git clone https://github.com/naazimsnh02/kirana-invoice-train-data.git
-cd kirana-invoice-train-data
+git clone https://github.com/naazimsnh02/kirana-detective.git
+cd kirana-detective
 pip install -r requirements.txt
 ```
 
@@ -248,9 +258,20 @@ results = model.predict("shelf.jpg", imgsz=640)
 | Fuzzy Match (Levenshtein > 0.8) | 98.2% |
 | OOV Handling | 3.8% fail → manual review flag |
 
-### YOLO26n Evaluation — Pilot Run (single dataset, 10 classes)
+### YOLO26n Evaluation — Final Merged Run (3 datasets, 1,831 classes)
 
-> These metrics are from a prior training run on the `agentsk47` dataset only (10 classes). The current training uses all 3 merged datasets and will produce updated metrics.
+| Metric | Value |
+|---|---|
+| mAP50 (all classes) | **0.428** |
+| mAP50-95 (all classes) | **0.302** |
+| Total classes | 1,831 |
+| Validation images | 1,236 |
+| Validation instances | 13,443 |
+| Best epoch | 100 (60 initial + 40 resumed) |
+
+### YOLO26n — Pilot Run Per-Class Metrics (single dataset, 10 classes, superseded)
+
+> These metrics are from an earlier run on the `agentsk47` dataset only. Shown for reference; the production model uses all 3 merged datasets.
 
 Per-class metrics at best epoch (65):
 
@@ -350,8 +371,11 @@ kirana-invoice-train-data/
 │   ├── train_minicpm_v.py              # Fine-tune MiniCPM-V (OCR)
 │   ├── train_minicpm5_1b.py            # Fine-tune MiniCPM5-1B (normalizer)
 │   ├── train_yolo26n.py                # Fine-tune YOLO26n (detection)
-│   ├── model_card.md                   # MiniCPM5-1B model card
-│   └── yolo_model_card.md              # YOLO26n model card
+│   ├── export_minicpm_v_gguf.py        # Merge LoRA → push merged HF weights
+│   ├── push_minicpm_v_to_hf.py         # Push MiniCPM-V LoRA adapter to HF Hub
+│   ├── push_minicpm_v_merged_card.py   # Update MiniCPM-V merged model card on HF
+│   ├── push_yolo_to_hf.py              # Push YOLO artifacts from Modal volume to HF
+│   └── upload_yolo_to_hf.py            # Upload YOLO artifacts from local disk to HF
 │
 ├── data/
 │   ├── fmcg_catalog.json               # 200 canonical SKU names + GST rates
@@ -374,10 +398,10 @@ kirana-invoice-train-data/
 
 | Model | GPU | Duration | On-Demand Cost |
 |---|---|---|---|
-| MiniCPM-V | NVIDIA A10G | ~2 hours | ~$3.00 |
+| MiniCPM-V | NVIDIA A10G | ~52 min (actual) | ~$1.30 |
 | MiniCPM5-1B | NVIDIA A10G | ~1 hour | $1.50 |
 | YOLO26n | NVIDIA A10G | ~2 hours | $3.00 |
-| **Total** | — | **~5 hours** | **~$7.50** |
+| **Total** | — | **~3h 52min (actual)** | **~$5.80** |
 
 ### Inference Hardware
 
@@ -467,8 +491,7 @@ Contributions welcome! Areas of need:
 ## Contact & Support
 
 - **Author**: [naazimsnh02](https://github.com/naazimsnh02)
-- **Issues**: [GitHub Issues](https://github.com/naazimsnh02/kirana-invoice-train-data/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/naazimsnh02/kirana-invoice-train-data/discussions)
+- **Issues**: [GitHub Issues](https://github.com/naazimsnh02/kirana-detective/issues)
 - **HF Hub Models**: 
   - [`build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged`](https://huggingface.co/build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged)
   - [`build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer`](https://huggingface.co/build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer)
