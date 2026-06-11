@@ -63,12 +63,21 @@ def _render_pdf_pages(file_path: str) -> list[bytes]:
 
 
 def _parse_llm_json(text: str) -> dict:
+    """Extract the first complete JSON object from the model output.
+
+    The fine-tuned MiniCPM-V model emits the correct JSON first but often keeps
+    generating afterwards (reasoning tokens, duplicate objects, role-play turns).
+    A plain ``json.loads`` of the whole string fails with "Extra data", so we
+    locate the first ``{`` and decode exactly one balanced object from there.
+    """
     text = text.strip()
-    # Strip markdown fences if present
-    if text.startswith("```"):
-        lines = text.split("\n")
-        text = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
-    return json.loads(text)
+    start = text.find("{")
+    if start == -1:
+        raise json.JSONDecodeError("No JSON object found in model output", text or "", 0)
+    obj, _ = json.JSONDecoder().raw_decode(text, start)
+    if not isinstance(obj, dict):
+        raise json.JSONDecodeError("Top-level JSON value is not an object", text, start)
+    return obj
 
 
 def _dict_to_invoice(data: dict) -> InvoiceJSON:
@@ -91,11 +100,62 @@ def _dict_to_invoice(data: dict) -> InvoiceJSON:
     )
 
 
+def _first_complete_json_end(text: str) -> int:
+    """Return index just past the first balanced top-level JSON object, or -1."""
+    start = text.find("{")
+    if start == -1:
+        return -1
+    depth = 0
+    in_str = False
+    escaped = False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if escaped:
+            escaped = False
+            continue
+        if ch == "\\":
+            escaped = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return -1
+
+
+def _make_json_stopper(processor, prompt_len: int):
+    """StoppingCriteria that halts once a full JSON object has been generated.
+
+    The fine-tuned model frequently runs to max_new_tokens emitting junk after
+    the answer (~6 min/image on CPU). Stopping at the first complete object
+    keeps output clean and cuts latency dramatically.
+    """
+    from transformers import StoppingCriteria
+
+    tokenizer = getattr(processor, "tokenizer", processor)
+
+    class _JSONComplete(StoppingCriteria):
+        def __call__(self, input_ids, scores, **kwargs) -> bool:
+            gen = input_ids[0, prompt_len:]
+            text = tokenizer.decode(gen, skip_special_tokens=True)
+            return _first_complete_json_end(text) != -1
+
+    return _JSONComplete()
+
+
 def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
     """Call MiniCPM-V 4.6 through the current processor + generate API."""
     import io
     import torch
     from PIL import Image as PILImage
+    from transformers import StoppingCriteriaList
 
     model, processor = llm
     image = PILImage.open(io.BytesIO(image_bytes)).convert("RGB")
@@ -129,10 +189,14 @@ def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
         downsample_mode = None
 
     inputs = inputs.to(model.device)
+    prompt_len = inputs["input_ids"].shape[-1]
     generate_kwargs = {
         **inputs,
         "max_new_tokens": 2048,
         "do_sample": False,
+        "stopping_criteria": StoppingCriteriaList([
+            _make_json_stopper(processor, prompt_len)
+        ]),
     }
     if downsample_mode is not None:
         generate_kwargs["downsample_mode"] = downsample_mode
@@ -144,7 +208,6 @@ def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
             generate_kwargs.pop("downsample_mode", None)
             generated_ids = model.generate(**generate_kwargs)
 
-    prompt_len = inputs["input_ids"].shape[-1]
     generated_ids = generated_ids[:, prompt_len:]
     decoded = processor.batch_decode(
         generated_ids,

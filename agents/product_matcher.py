@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import logging
 import time
 import threading
@@ -18,23 +17,19 @@ MODEL_REPO = "build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer"
 
 _TIMEOUT_SECONDS = 60
 
+# IMPORTANT: this must match the prompt the MiniCPM5-1B model was fine-tuned on
+# (see finetune/train_minicpm5_1b.py). The model outputs a plain canonical NAME,
+# not a JSON product_id — feeding it the old "pick an id / return JSON" prompt made
+# it ignore the instruction and echo the input, so every product came back unmatched.
 _SYSTEM_PROMPT = (
     "You are an Indian FMCG product name normalizer. "
-    "Given a raw product name from a distributor invoice, return ONLY the canonical product_id "
-    "from the list provided. If no match, return null. Return ONLY a JSON object: "
-    '{"product_id": "<id>" | null}'
+    "Given a raw product name from a distributor invoice, return ONLY the canonical product name. "
+    "No explanation, no punctuation — just the canonical name."
 )
 
 
-def _build_llm_prompt(product_raw: str, catalog: FMCGCatalog) -> str:
-    """Build a compact prompt listing all known product IDs."""
-    ids = sorted(catalog.all_product_ids())
-    id_list = "\n".join(f"- {pid}" for pid in ids[:100])  # cap at 100 to stay within context
-    return (
-        f'Raw invoice name: "{product_raw}"\n\n'
-        f"Known product IDs (pick exactly one or return null):\n{id_list}\n\n"
-        'Return ONLY: {"product_id": "<id>" | null}'
-    )
+def _build_llm_prompt(product_raw: str) -> str:
+    return f'Invoice product name: "{product_raw}"'
 
 
 class ProductMatcherAgent:
@@ -56,7 +51,7 @@ class ProductMatcherAgent:
             return None, None
 
         try:
-            prompt = _build_llm_prompt(product_raw, self._catalog)
+            prompt = _build_llm_prompt(product_raw)
             response = self._llm.create_chat_completion(
                 messages=[
                     {"role": "system", "content": _SYSTEM_PROMPT},
@@ -69,17 +64,18 @@ class ProductMatcherAgent:
             if not text:
                 logger.warning("ProductMatcher LLM returned empty response for %r", product_raw)
                 return None, None
-            data = json.loads(text)
-            returned_id = data.get("product_id")
         except Exception as e:
             logger.warning("ProductMatcher LLM call failed for %r: %s", product_raw, e)
             return None, None
 
-        # Validate returned ID against catalog
-        if returned_id and returned_id in self._catalog.all_product_ids():
-            entry = self._catalog.get_by_id(returned_id)
-            canonical = entry.canonical_name if entry else product_raw
-            return canonical, returned_id
+        # The model emits a plain canonical name; resolve it to a product_id via
+        # the catalog's name/alias index (strip any stray quotes/punctuation first).
+        candidate = text.splitlines()[0].strip().strip('".\'')
+        pid = self._catalog.lookup_alias(candidate)
+        if pid:
+            entry = self._catalog.get_by_id(pid)
+            canonical = entry.canonical_name if entry else candidate
+            return canonical, pid
 
         return None, None
 
