@@ -63,7 +63,7 @@ def load_models() -> None:
         logger.info("Downloading vision model (MiniCPM-V 4.6 merged)…")
         import os
         import torch
-        from transformers import AutoModel, AutoTokenizer
+        from transformers import AutoModel
         from huggingface_hub import snapshot_download
         from safetensors.torch import load_file as safetensors_load
 
@@ -99,8 +99,9 @@ def load_models() -> None:
         logger.info("Fine-tuned weights loaded (%d keys, %d missing)", len(state_dict), len(missing))
 
         _vision_model.eval()
-        _vision_tokenizer = AutoTokenizer.from_pretrained(_MERGED_REPO, trust_remote_code=True)
-        vision_llm = (_vision_model, _vision_tokenizer)
+        from transformers import AutoProcessor
+        _vision_processor = AutoProcessor.from_pretrained(_BASE_REPO, trust_remote_code=True)
+        vision_llm = (_vision_model, _vision_processor)
         logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
 
         logger.info("Downloading text model (MiniCPM5-1B)…")

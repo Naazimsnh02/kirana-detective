@@ -92,14 +92,23 @@ def _dict_to_invoice(data: dict) -> InvoiceJSON:
 
 
 def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
-    """Call MiniCPM-V via transformers chat API with an image."""
+    """Call MiniCPM-V via native transformers generate() with an image."""
     import io
+    import torch
     from PIL import Image as PILImage
 
-    model, tokenizer = llm
+    model, processor = llm
     image = PILImage.open(io.BytesIO(image_bytes)).convert("RGB")
-    msgs = [{"role": "user", "content": [image, prompt]}]
-    return model.chat(image=None, msgs=msgs, tokenizer=tokenizer, sampling=False, max_new_tokens=2048)
+
+    messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
+    text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = processor(text=[text], images=[image], return_tensors="pt").to(model.device)
+
+    with torch.no_grad():
+        generated_ids = model.generate(**inputs, max_new_tokens=2048, do_sample=False)
+
+    input_len = inputs.input_ids.shape[1]
+    return processor.decode(generated_ids[0][input_len:], skip_special_tokens=True)
 
 
 def _extract_from_image(llm, image_bytes: bytes) -> Tuple[InvoiceJSON, list[str]]:
