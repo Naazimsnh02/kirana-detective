@@ -63,7 +63,7 @@ def load_models() -> None:
         logger.info("Downloading vision model (MiniCPM-V 4.6 merged)…")
         import os
         import torch
-        from transformers import AutoModel
+        from transformers import AutoProcessor
         from huggingface_hub import snapshot_download
         from safetensors.torch import load_file as safetensors_load
 
@@ -72,16 +72,25 @@ def load_models() -> None:
         _dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
         _device = "cuda" if torch.cuda.is_available() else "cpu"
 
-        # Load base model code (has .chat()) + fine-tuned weights from merged repo.
-        # save_pretrained() after PEFT merge doesn't copy custom modeling files,
-        # so the merged repo lacks .chat(); loading base code fixes this.
+        try:
+            from transformers import AutoModelForImageTextToText as _VisionModel
+        except ImportError:
+            from transformers import AutoModelForMultimodalLM as _VisionModel
+
+        # Load base model code plus fine-tuned weights from the merged repo.
+        # MiniCPM-V 4.6 uses AutoProcessor + model.generate() for inference.
         logger.info("Loading base model code from %s …", _BASE_REPO)
-        _vision_model = AutoModel.from_pretrained(
-            _BASE_REPO,
-            trust_remote_code=True,
-            torch_dtype=_dtype,
-            device_map=_device,
-        )
+        _model_kwargs = {
+            "trust_remote_code": True,
+            "torch_dtype": _dtype,
+        }
+        if _HF_TOKEN:
+            _model_kwargs["token"] = _HF_TOKEN
+        if torch.cuda.is_available():
+            _model_kwargs["device_map"] = "auto"
+        _vision_model = _VisionModel.from_pretrained(_BASE_REPO, **_model_kwargs)
+        if not torch.cuda.is_available():
+            _vision_model.to(_device)
 
         logger.info("Loading fine-tuned weights from %s …", _MERGED_REPO)
         merged_local = snapshot_download(_MERGED_REPO, token=_HF_TOKEN or None)
@@ -99,8 +108,10 @@ def load_models() -> None:
         logger.info("Fine-tuned weights loaded (%d keys, %d missing)", len(state_dict), len(missing))
 
         _vision_model.eval()
-        from transformers import AutoProcessor
-        _vision_processor = AutoProcessor.from_pretrained(_MERGED_REPO, trust_remote_code=True)
+        _processor_kwargs = {"trust_remote_code": True}
+        if _HF_TOKEN:
+            _processor_kwargs["token"] = _HF_TOKEN
+        _vision_processor = AutoProcessor.from_pretrained(_BASE_REPO, **_processor_kwargs)
         vision_llm = (_vision_model, _vision_processor)
         logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
 

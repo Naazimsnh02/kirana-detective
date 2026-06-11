@@ -92,7 +92,7 @@ def _dict_to_invoice(data: dict) -> InvoiceJSON:
 
 
 def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
-    """Call MiniCPM-V via native transformers generate() with an image."""
+    """Call MiniCPM-V 4.6 through the current processor + generate API."""
     import io
     import torch
     from PIL import Image as PILImage
@@ -100,15 +100,58 @@ def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
     model, processor = llm
     image = PILImage.open(io.BytesIO(image_bytes)).convert("RGB")
 
-    messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
-    text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    inputs = processor(text=[text], images=[image], return_tensors="pt").to(model.device)
+    messages = [{
+        "role": "user",
+        "content": [
+            {"type": "image", "image": image},
+            {"type": "text", "text": prompt},
+        ],
+    }]
+    downsample_mode = "16x"
+    try:
+        inputs = processor.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_dict=True,
+            return_tensors="pt",
+            downsample_mode=downsample_mode,
+            max_slice_nums=36,
+        )
+    except TypeError:
+        inputs = processor.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_dict=True,
+            return_tensors="pt",
+        )
+        downsample_mode = None
 
-    with torch.no_grad():
-        generated_ids = model.generate(**inputs, max_new_tokens=2048, do_sample=False)
+    inputs = inputs.to(model.device)
+    generate_kwargs = {
+        **inputs,
+        "max_new_tokens": 2048,
+        "do_sample": False,
+    }
+    if downsample_mode is not None:
+        generate_kwargs["downsample_mode"] = downsample_mode
 
-    input_len = inputs.input_ids.shape[1]
-    return processor.decode(generated_ids[0][input_len:], skip_special_tokens=True)
+    with torch.inference_mode():
+        try:
+            generated_ids = model.generate(**generate_kwargs)
+        except TypeError:
+            generate_kwargs.pop("downsample_mode", None)
+            generated_ids = model.generate(**generate_kwargs)
+
+    prompt_len = inputs["input_ids"].shape[-1]
+    generated_ids = generated_ids[:, prompt_len:]
+    decoded = processor.batch_decode(
+        generated_ids,
+        skip_special_tokens=True,
+        clean_up_tokenization_spaces=False,
+    )
+    return decoded[0].strip()
 
 
 def _extract_from_image(llm, image_bytes: bytes) -> Tuple[InvoiceJSON, list[str]]:
