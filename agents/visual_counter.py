@@ -62,36 +62,55 @@ class VisualCounterAgent:
     def _preprocess(self, image_path: str) -> Tuple[np.ndarray, Tuple[int, int]]:
         img = Image.open(image_path).convert("RGB")
         orig_shape = (img.height, img.width)
-        img = img.resize((INPUT_SIZE, INPUT_SIZE), Image.BILINEAR)
-        arr = np.array(img, dtype=np.float32) / 255.0  # [H, W, C]
-        arr = arr.transpose(2, 0, 1)                   # [C, H, W]
-        arr = np.expand_dims(arr, axis=0)              # [1, C, H, W]
+        # Letterbox (aspect-preserving resize + grey pad) — the format Ultralytics
+        # YOLO is trained/exported with. A plain squash-resize distorts objects and
+        # noticeably lowers detection confidence.
+        w, h = img.size
+        scale = min(INPUT_SIZE / w, INPUT_SIZE / h)
+        nw, nh = int(round(w * scale)), int(round(h * scale))
+        resized = img.resize((nw, nh), Image.BILINEAR)
+        canvas = Image.new("RGB", (INPUT_SIZE, INPUT_SIZE), (114, 114, 114))
+        canvas.paste(resized, ((INPUT_SIZE - nw) // 2, (INPUT_SIZE - nh) // 2))
+        arr = np.array(canvas, dtype=np.float32) / 255.0  # [H, W, C]
+        arr = arr.transpose(2, 0, 1)                      # [C, H, W]
+        arr = np.expand_dims(arr, axis=0)                 # [1, C, H, W]
         return arr, orig_shape
 
     def _postprocess(
         self, raw_output: np.ndarray, orig_shape: Tuple[int, int]
     ) -> Dict[str, int]:
-        """
-        raw_output shape: [1, num_preds, 4+1+num_classes]  (YOLOv8 ONNX format)
-        or [1, 4+num_classes, num_preds] (older export layout).
-        We handle both by checking shape.
+        """Tally class detections from the YOLO ONNX output.
+
+        This export uses YOLO's end-to-end (built-in NMS) format:
+            [1, num_preds, 6]  where each row is (x1, y1, x2, y2, confidence, class_id)
+        We also keep a fallback for the raw YOLOv8 head
+            [1, num_preds, 4+num_classes]  /  [1, 4+num_classes, num_preds].
         """
         out = raw_output[0]  # remove batch dim
 
-        # Normalise to [num_preds, 4+1+num_classes]
+        # ── End-to-end NMS format: (x1, y1, x2, y2, confidence, class_id) ──
+        if out.ndim == 2 and out.shape[-1] == 6:
+            conf = out[:, 4]
+            class_ids = out[:, 5].astype(int)
+            mask = conf > CONF_THRESHOLD
+            counts: Dict[str, int] = {}
+            for cid in class_ids[mask]:
+                if 0 <= cid < len(self._class_names):
+                    name = self._class_names[cid]
+                    counts[name] = counts.get(name, 0) + 1
+            return counts
+
+        # ── Fallback: raw YOLOv8 head with per-class scores ──
+        # Normalise to [num_preds, 4+num_classes]
         if out.shape[0] < out.shape[1]:
-            # shape is [channels, num_preds] → transpose
             out = out.T
 
         num_classes = len(self._class_names)
-        # boxes (cx, cy, w, h), objectness, class scores
         boxes_raw = out[:, :4]
-        # YOLOv8 exports no explicit objectness; class scores are out[:,4:]
         class_scores = out[:, 4:4 + num_classes]
         scores = class_scores.max(axis=1)
         class_ids = class_scores.argmax(axis=1)
 
-        # Filter by confidence
         mask = scores > CONF_THRESHOLD
         if not mask.any():
             return {}
@@ -109,7 +128,7 @@ class VisualCounterAgent:
 
         kept = _nms(boxes, scores, IOU_THRESHOLD)
 
-        counts: Dict[str, int] = {}
+        counts = {}
         for idx in kept:
             cid = int(class_ids[idx])
             if 0 <= cid < len(self._class_names):

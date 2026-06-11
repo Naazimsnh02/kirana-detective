@@ -29,12 +29,17 @@ CATALOG = Path(__file__).parent.parent / "data" / "fmcg_catalog.json"
 THRESHOLD = 0.34  # min token-Jaccard to auto-bridge a non-demo class
 
 # Demo items pinned to exact catalog sizes so the sample invoice reconciles.
+# Includes the generic class names the model actually emits in practice (verified
+# from real detections) alongside the fine-grained variants — both point to one SKU.
 DEMO_MAP = {
     "ParleG_Biscuit_Parle": "parle_g_250g",
+    "ParleG": "parle_g_250g",
     "Amul Butter": "amul_butter_500g",
     "Parachute coconut Oil": "parachute_oil_500ml",
     "Soap_Original_Dettol": "dettol_soap_125g",
     "Nescafe_Classic_Coffee": "nescafe_classic_100g",
+    "Nescafe": "nescafe_classic_100g",            # generic class the model emits
+    "SoapNo1_Godrej": "godrej_no1_soap_100g",     # generic class the model emits
     "Biscuit_Bourbon_Britannia": "bourbon_cream_150g",
 }
 
