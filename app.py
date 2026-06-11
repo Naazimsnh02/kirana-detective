@@ -100,7 +100,7 @@ def load_models() -> None:
 
         _vision_model.eval()
         from transformers import AutoProcessor
-        _vision_processor = AutoProcessor.from_pretrained(_BASE_REPO, trust_remote_code=True)
+        _vision_processor = AutoProcessor.from_pretrained(_MERGED_REPO, trust_remote_code=True)
         vision_llm = (_vision_model, _vision_processor)
         logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
 
