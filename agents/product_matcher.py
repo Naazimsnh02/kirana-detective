@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import difflib
 import logging
+import re
 import time
 import threading
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 from models import InvoiceJSON, NormalisedInvoice, AgentTraceEntry
 from catalog import FMCGCatalog
@@ -32,52 +34,102 @@ def _build_llm_prompt(product_raw: str) -> str:
     return f'Invoice product name: "{product_raw}"'
 
 
+# Minimum blended score (token-Jaccard + sequence ratio) to accept a fuzzy match.
+# Tuned so near-misses like "Rin Detergent Bar 250g (pack 4)" resolve while
+# unrelated products stay unmatched.
+_FUZZY_THRESHOLD = 0.55
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", text.lower()).strip()
+
+
+def _tokens(text: str) -> set:
+    return set(_norm(text).split())
+
+
 class ProductMatcherAgent:
     def __init__(self, llm, catalog: FMCGCatalog) -> None:
         self._llm = llm
         self._catalog = catalog
+        # (display_text, token_set, product_id) over every canonical name + alias.
+        self._fuzzy_index: Optional[List[Tuple[str, set, str]]] = None
+
+    # ── Fuzzy matching ─────────────────────────────────────────────────────────
+
+    def _get_fuzzy_index(self) -> List[Tuple[str, set, str]]:
+        if self._fuzzy_index is None:
+            index: List[Tuple[str, set, str]] = []
+            for pid in self._catalog.all_product_ids():
+                entry = self._catalog.get_by_id(pid)
+                if not entry:
+                    continue
+                for text in [entry.canonical_name, *entry.common_aliases]:
+                    index.append((text, _tokens(text), pid))
+            self._fuzzy_index = index
+        return self._fuzzy_index
+
+    def _fuzzy_match(self, query: str) -> Optional[str]:
+        """Best catalog product_id for a near-miss name, or None below threshold."""
+        q_norm = _norm(query)
+        q_tokens = _tokens(query)
+        if not q_tokens:
+            return None
+        best_pid, best_score = None, 0.0
+        for text, t_tokens, pid in self._get_fuzzy_index():
+            union = q_tokens | t_tokens
+            jaccard = len(q_tokens & t_tokens) / len(union) if union else 0.0
+            ratio = difflib.SequenceMatcher(None, q_norm, _norm(text)).ratio()
+            score = 0.6 * jaccard + 0.4 * ratio
+            if score > best_score:
+                best_score, best_pid = score, pid
+        return best_pid if best_score >= _FUZZY_THRESHOLD else None
+
+    # ── Public API ─────────────────────────────────────────────────────────────
 
     def normalize_single(self, product_raw: str) -> Tuple[Optional[str], Optional[str]]:
         """Return (product_normalized, product_id). Both None if unmatched."""
-        # Fast path: alias lookup
+        # Fast path: exact alias lookup
         pid = self._catalog.lookup_alias(product_raw)
         if pid:
-            entry = self._catalog.get_by_id(pid)
-            canonical = entry.canonical_name if entry else product_raw
-            return canonical, pid
+            return self._resolve(pid, product_raw)
 
-        # Slow path: LLM
-        if self._llm is None:
-            return None, None
+        # LLM path: model emits a plain canonical name → resolve via the catalog
+        candidate: Optional[str] = None
+        if self._llm is not None:
+            try:
+                response = self._llm.create_chat_completion(
+                    messages=[
+                        {"role": "system", "content": _SYSTEM_PROMPT},
+                        {"role": "user", "content": _build_llm_prompt(product_raw)},
+                    ],
+                    max_tokens=64,
+                    temperature=0.0,
+                )
+                text = response["choices"][0]["message"]["content"].strip()
+                candidate = text.splitlines()[0].strip().strip('".\'') if text else None
+            except Exception as e:
+                logger.warning("ProductMatcher LLM call failed for %r: %s", product_raw, e)
 
-        try:
-            prompt = _build_llm_prompt(product_raw)
-            response = self._llm.create_chat_completion(
-                messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
-                    {"role": "user", "content": prompt},
-                ],
-                max_tokens=64,
-                temperature=0.0,
-            )
-            text = response["choices"][0]["message"]["content"].strip()
-            if not text:
-                logger.warning("ProductMatcher LLM returned empty response for %r", product_raw)
-                return None, None
-        except Exception as e:
-            logger.warning("ProductMatcher LLM call failed for %r: %s", product_raw, e)
-            return None, None
+        if candidate:
+            pid = self._catalog.lookup_alias(candidate)
+            if pid:
+                return self._resolve(pid, candidate)
 
-        # The model emits a plain canonical name; resolve it to a product_id via
-        # the catalog's name/alias index (strip any stray quotes/punctuation first).
-        candidate = text.splitlines()[0].strip().strip('".\'')
-        pid = self._catalog.lookup_alias(candidate)
-        if pid:
-            entry = self._catalog.get_by_id(pid)
-            canonical = entry.canonical_name if entry else candidate
-            return canonical, pid
+        # Fuzzy fallback: try the model's normalized name, then the raw invoice name
+        for query in (candidate, product_raw):
+            if not query:
+                continue
+            pid = self._fuzzy_match(query)
+            if pid:
+                logger.info("ProductMatcher fuzzy-matched %r -> %s", product_raw, pid)
+                return self._resolve(pid, query)
 
         return None, None
+
+    def _resolve(self, pid: str, fallback_name: str) -> Tuple[str, str]:
+        entry = self._catalog.get_by_id(pid)
+        return (entry.canonical_name if entry else fallback_name), pid
 
     def normalize(
         self, invoice: InvoiceJSON, audit_run_id: str

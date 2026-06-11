@@ -27,7 +27,8 @@
       "PARLEG 250",
       "PG 250",
       "P-G 250GM",
-      "PARLE G 250"
+      "PARLE G 250",
+      "ParleG_Biscuit_Parle"
     ]
   },
   {
@@ -144,7 +145,8 @@
       "BOURBON 150G",
       "BRBN 150G",
       "BRTNA BRBN 150",
-      "BOURBON CRME 150"
+      "BOURBON CRME 150",
+      "Biscuit_Bourbon_Britannia"
     ]
   },
   {
@@ -739,7 +741,8 @@
       "AMUL BTR 500G",
       "AMUL BUTTER 500",
       "AMUL BUTR 500G",
-      "BTR 500G AMUL"
+      "BTR 500G AMUL",
+      "Amul Butter"
     ]
   },
   {
@@ -835,7 +838,8 @@
       "AMUL DAHI 200G",
       "AMUL CURD 200G",
       "AMUL MASTI 200",
-      "AMUL DHI 200G"
+      "AMUL DHI 200G",
+      "amul masti dahi"
     ]
   },
   {
@@ -1440,7 +1444,8 @@
       "HIT 400ML",
       "HIT SPRAY 400",
       "HIT INSECT 400ML",
-      "HIT 400"
+      "HIT 400",
+      "Insect_Killer_Hit"
     ]
   },
   {
@@ -1724,7 +1729,8 @@
       "DETTOL SOAP 125G",
       "DETTOL 125G",
       "DTL SOAP 125",
-      "DETTL 125G"
+      "DETTL 125G",
+      "Soap_Original_Dettol"
     ]
   },
   {
@@ -1795,7 +1801,8 @@
       "GODREJ NO1 100G",
       "GDJ NO.1 100G",
       "GODREJ 1 SOAP 100",
-      "GDJ NO 1 100"
+      "GDJ NO 1 100",
+      "soap_no.1"
     ]
   },
   {
@@ -1838,7 +1845,8 @@
       "PARACHUTE 500ML",
       "PCH OIL 500ML",
       "PARACHUT CNT OIL 500",
-      "PCH 500ML"
+      "PCH 500ML",
+      "Parachute coconut Oil"
     ]
   },
   {
@@ -2077,7 +2085,8 @@
       "NIVEA 200ML",
       "NIVEA SOFT 200ML",
       "NVEA CRME 200",
-      "NIVA SOFT 200ML"
+      "NIVA SOFT 200ML",
+      "Nivea_Soft_Moisturising_cream"
     ]
   },
   {
@@ -2092,7 +2101,8 @@
       "GLOW LOVELY 50G",
       "F&L 50G",
       "FAIR & LOVELY 50G",
-      "GL CREAM 50G"
+      "GL CREAM 50G",
+      "glow-lovely_cream"
     ]
   },
   {
@@ -2532,7 +2542,8 @@
       "REAL JUICE 1L",
       "DABUR REAL 1LTR",
       "REAL ORG 1L",
-      "DBR REAL 1L"
+      "DBR REAL 1L",
+      "Juice_Orange_Real"
     ]
   },
   {
@@ -2744,7 +2755,8 @@
       "NESCAFE 100G",
       "NESCAFE CLASSIC 100G",
       "NSCFE CLS 100G",
-      "NESCAFE INST 100"
+      "NESCAFE INST 100",
+      "Nescafe_Classic_Coffee"
     ]
   },
   {

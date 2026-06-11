@@ -130,6 +130,23 @@ def _first_complete_json_end(text: str) -> int:
     return -1
 
 
+def _resolve_eos_ids(processor) -> list[int]:
+    """Correct stop-token ids for the chat format: <|im_end|> first, then fallbacks."""
+    tokenizer = getattr(processor, "tokenizer", processor)
+    ids: list[int] = []
+    for tok in ("<|im_end|>", "<|endoftext|>"):
+        try:
+            tid = tokenizer.convert_tokens_to_ids(tok)
+        except Exception:
+            tid = None
+        if isinstance(tid, int) and tid >= 0 and tid not in ids:
+            ids.append(tid)
+    eos = getattr(tokenizer, "eos_token_id", None)
+    if isinstance(eos, int) and eos >= 0 and eos not in ids:
+        ids.append(eos)
+    return ids
+
+
 def _make_json_stopper(processor, prompt_len: int):
     """StoppingCriteria that halts once a full JSON object has been generated.
 
@@ -198,6 +215,12 @@ def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
             _make_json_stopper(processor, prompt_len)
         ]),
     }
+    # The merged model's config.json sets eos_token_id to <|endoftext|> (248044),
+    # but the chat format ends turns with <|im_end|>, so generation never stops on
+    # its own and runs to max_new_tokens. Pass the correct stop tokens explicitly.
+    eos_ids = _resolve_eos_ids(processor)
+    if eos_ids:
+        generate_kwargs["eos_token_id"] = eos_ids
     if downsample_mode is not None:
         generate_kwargs["downsample_mode"] = downsample_mode
 
