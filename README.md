@@ -3,7 +3,7 @@ sdk: gradio
 sdk_version: 6.16.0
 app_file: app.py
 title: Kirana Detective AI
-short_description: AI invoice auditor for kirana stores — find where money is being lost
+short_description: AI invoice auditor for Indian kirana stores
 license: mit
 tags:
   - invoice-audit
