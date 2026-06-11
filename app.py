@@ -65,16 +65,18 @@ def load_models() -> None:
         from transformers import AutoModel, AutoTokenizer
 
         _VISION_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
+        _dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+        _device = "cuda" if torch.cuda.is_available() else "cpu"
         _vision_model = AutoModel.from_pretrained(
             _VISION_REPO,
             trust_remote_code=True,
-            torch_dtype=torch.bfloat16,
-            device_map="auto",
+            torch_dtype=_dtype,
+            device_map=_device,
         )
         _vision_model.eval()
         _vision_tokenizer = AutoTokenizer.from_pretrained(_VISION_REPO, trust_remote_code=True)
         vision_llm = (_vision_model, _vision_tokenizer)
-        logger.info("Vision LLM ready")
+        logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
 
         logger.info("Downloading text model (MiniCPM5-1B)…")
         text_model_path = hf_hub_download(
@@ -105,7 +107,7 @@ def load_models() -> None:
 
         MODELS_LOADED = True
     except Exception as exc:
-        logger.warning("Model loading failed: %s — app will start in demo/degraded mode", exc)
+        logger.exception("Model loading failed — app will start in degraded mode")
 
     ORCHESTRATOR = AuditOrchestrator(
         invoice_extractor=InvoiceExtractorAgent(vision_llm),
