@@ -16,7 +16,7 @@ AGENT_NAME = "Product_Matcher"
 AGENT_VERSION = "1.0.0"
 MODEL_REPO = "build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer"
 
-_TIMEOUT_SECONDS = 20
+_TIMEOUT_SECONDS = 60
 
 _SYSTEM_PROMPT = (
     "You are an Indian FMCG product name normalizer. "
@@ -66,6 +66,9 @@ class ProductMatcherAgent:
                 temperature=0.0,
             )
             text = response["choices"][0]["message"]["content"].strip()
+            if not text:
+                logger.warning("ProductMatcher LLM returned empty response for %r", product_raw)
+                return None, None
             data = json.loads(text)
             returned_id = data.get("product_id")
         except Exception as e:
