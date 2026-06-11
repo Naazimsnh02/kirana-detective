@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 AGENT_NAME = "Savings_Agent"
 AGENT_VERSION = "1.0.0"
-MODEL_REPO = "naazimsnh02/minicpm5-1b-indian-fmcg-normalizer"
+MODEL_REPO = "build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer"
 
 _TIMEOUT_SECONDS = 15
 

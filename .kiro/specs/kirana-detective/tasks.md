@@ -14,16 +14,16 @@ The implementation language is **Python** (all agents, pipeline, storage, catalo
   - [ ] 0.1 Fine-tune YOLO26n on Indian grocery dataset (Day 1)
     - Write `finetune/train_yolo26n.py` using Modal + Roboflow Indian Grocery Object Detection dataset
     - Export trained weights to ONNX format (`yolo26n_fmcg.onnx`) and `class_names.json`
-    - Publish to `naazimsnh02/yolo26n-indian-fmcg-detection` on HF Hub with model card
+    - Publish to `build-small-hackathon/yolo26n-indian-fmcg-detection` on HF Hub with model card
     - _Requirements: 8.4, 13.4, 14.2_
   - [ ] 0.2 Generate synthetic invoices and fine-tune MiniCPM-V 4.6 (Day 2)
     - Write `finetune/generate_invoices.py` — 500 synthetic Indian invoice images across 10 suppliers, 4 formats (printed GST, handwritten, Tally PDF, WhatsApp screenshot)
     - Write `finetune/train_minicpm_v.py` using QLoRA on Unsloth + Modal
-    - Publish GGUF-quantised model (`model.gguf`, `mmproj.gguf`) to `naazimsnh02/minicpm-v-4-6-indian-invoice-extraction`
+    - Publish GGUF-quantised model (`model.gguf`, `mmproj.gguf`) to `build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction`
     - _Requirements: 2.1, 2.3, 13.1, 14.1_
   - [ ] 0.3 Fine-tune MiniCPM5-1B for FMCG normalisation (Day 3)
     - Write `finetune/train_minicpm5_1b.py` — 2,000 synthetic `(raw_name, normalized_name)` pairs covering 200 FMCG SKUs, QLoRA on Unsloth + Modal
-    - Publish GGUF-quantised model (`model.gguf`) to `naazimsnh02/minicpm5-1b-indian-fmcg-normalizer`
+    - Publish GGUF-quantised model (`model.gguf`) to `build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer`
     - _Requirements: 3.2, 13.2, 13.3, 14.3_
 
 - [x] 1. Project scaffolding — directory structure, pinned dependencies, README skeleton
@@ -87,7 +87,7 @@ The implementation language is **Python** (all agents, pipeline, storage, catalo
     - `finalise(audit_run_id)` → `List[AgentTraceEntry]`: return buffer and clear it
     - `publish_async(audit_run_id, entries, storage)`: start daemon `threading.Thread` targeting `_publish_with_retry`
     - `_publish_with_retry(audit_run_id, entries, storage)`: call `storage.save_audit_run()`; loop `MAX_RETRIES=3` times, calling `_publish_to_hf_hub()`; on failure sleep `BACKOFF_BASE_SECONDS ** (attempt+1)` (2s, 4s, 8s); log final failure without raising
-    - `_publish_to_hf_hub(audit_run_id, entries)`: use `HfApi.upload_file()` to append `traces/{audit_run_id}.json` to `naazimsnh02/kirana-detective-traces` dataset repo; row: `{audit_run_id, trace_json, timestamp}`; must NOT include raw invoice bytes, photos, or PII
+    - `_publish_to_hf_hub(audit_run_id, entries)`: use `HfApi.upload_file()` to append `traces/{audit_run_id}.json` to `build-small-hackathon/kirana-detective-traces` dataset repo; row: `{audit_run_id, trace_json, timestamp}`; must NOT include raw invoice bytes, photos, or PII
     - Implement `_make_trace_entry()` module-level helper: captures `timestamp_start` (ISO 8601 UTC), `timestamp_end`, `duration_ms` from `time.monotonic()`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6_
 
@@ -203,7 +203,7 @@ The implementation language is **Python** (all agents, pipeline, storage, catalo
 - [ ] 18. HF Space deployment — `README.md` and model verification
   - [ ] 18.1 Finalise `README.md` with HF Space config and model download verification
     - Add YAML front-matter: `sdk: gradio`, `sdk_version: 6.16.0`, `app_file: app.py`, `title: Kirana Detective AI`, `short_description: AI invoice auditor for kirana stores`, `license: mit`, `tags: [invoice-audit, llm, yolo, gguf, gradio]`
-    - Document all three model repos (`naazimsnh02/minicpm-v-4-6-indian-invoice-extraction`, `naazimsnh02/minicpm5-1b-indian-fmcg-normalizer`, `naazimsnh02/yolo26n-indian-fmcg-detection`)
+    - Document all three model repos (`build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction`, `build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer`, `build-small-hackathon/yolo26n-indian-fmcg-detection`)
     - Add section: "Model download verification" — describe `hf_hub_download()` usage and expected cache paths
     - Add "Running locally" section with `pip install -r requirements.txt` + `python app.py`
     - Add "Hackathon badges" section listing Off the Grid, Llama Champion, Off-Brand, Sharing is Caring, Well-Tuned, Tiny Titan

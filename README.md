@@ -21,15 +21,15 @@ AI-powered inventory and invoice auditor for Indian kirana stores. Upload a dist
 
 ## Models
 
-All models run **locally via llama.cpp / ONNX — no cloud API calls**.
+All models run **locally — no cloud API calls**.
 
 | Model | HuggingFace Repo | Purpose |
 |---|---|---|
-| MiniCPM-V 4.6 (GGUF) | `naazimsnh02/minicpm-v-4-6-indian-invoice-extraction` | Invoice OCR + extraction |
-| MiniCPM5-1B (GGUF) | `naazimsnh02/minicpm5-1b-indian-fmcg-normalizer` | Product name normalization |
-| YOLO26n (ONNX) | `naazimsnh02/yolo26n-indian-fmcg-detection` | Delivery photo product counting |
+| MiniCPM-V 4.6 (transformers) | `build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged` | Invoice OCR + extraction |
+| MiniCPM5-1B (GGUF) | `build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer` | Product name normalization |
+| YOLO26n (ONNX) | `build-small-hackathon/yolo26n-indian-fmcg-detection` | Delivery photo product counting |
 
-Models are downloaded automatically on first run via `hf_hub_download()` and cached locally.
+Models are downloaded automatically on first run via `hf_hub_download()` / `AutoModel` and cached locally.
 
 ## Running Locally
 
@@ -38,7 +38,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Requires ~4 GB RAM for the quantized models. First run downloads ~2 GB of model weights.
+Requires ~6 GB RAM. First run downloads ~3 GB of model weights.
 
 ## Six-Agent Pipeline
 

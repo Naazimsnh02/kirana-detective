@@ -58,31 +58,27 @@ def load_models() -> None:
     try:
         from huggingface_hub import hf_hub_download
         from llama_cpp import Llama
-        from llama_cpp.llama_chat_format import MiniCPMv26ChatHandler
         import onnxruntime as ort
 
-        logger.info("Downloading vision model (MiniCPM-V 4.6)…")
-        vision_model_path = hf_hub_download(
-            repo_id="naazimsnh02/minicpm-v-4-6-indian-invoice-extraction",
-            filename="model.gguf",
+        logger.info("Downloading vision model (MiniCPM-V 4.6 merged)…")
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+
+        _VISION_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
+        _vision_model = AutoModel.from_pretrained(
+            _VISION_REPO,
+            trust_remote_code=True,
+            torch_dtype=torch.bfloat16,
+            device_map="auto",
         )
-        mmproj_path = hf_hub_download(
-            repo_id="naazimsnh02/minicpm-v-4-6-indian-invoice-extraction",
-            filename="mmproj.gguf",
-        )
-        chat_handler = MiniCPMv26ChatHandler(clip_model_path=mmproj_path)
-        vision_llm = Llama(
-            model_path=vision_model_path,
-            chat_handler=chat_handler,
-            n_ctx=4096,
-            n_threads=4,
-            verbose=False,
-        )
+        _vision_model.eval()
+        _vision_tokenizer = AutoTokenizer.from_pretrained(_VISION_REPO, trust_remote_code=True)
+        vision_llm = (_vision_model, _vision_tokenizer)
         logger.info("Vision LLM ready")
 
         logger.info("Downloading text model (MiniCPM5-1B)…")
         text_model_path = hf_hub_download(
-            repo_id="naazimsnh02/minicpm5-1b-indian-fmcg-normalizer",
+            repo_id="build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer",
             filename="model.gguf",
         )
         text_llm = Llama(
@@ -95,11 +91,11 @@ def load_models() -> None:
 
         logger.info("Downloading YOLO model…")
         onnx_path = hf_hub_download(
-            repo_id="naazimsnh02/yolo26n-indian-fmcg-detection",
+            repo_id="build-small-hackathon/yolo26n-indian-fmcg-detection",
             filename="yolo26n_fmcg.onnx",
         )
         class_names_path = hf_hub_download(
-            repo_id="naazimsnh02/yolo26n-indian-fmcg-detection",
+            repo_id="build-small-hackathon/yolo26n-indian-fmcg-detection",
             filename="class_names.json",
         )
         with open(class_names_path, encoding="utf-8") as f:

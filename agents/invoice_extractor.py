@@ -14,11 +14,11 @@ logger = logging.getLogger(__name__)
 
 AGENT_NAME = "Invoice_Extractor"
 AGENT_VERSION = "1.0.0"
-MODEL_REPO = "naazimsnh02/minicpm-v-4-6-indian-invoice-extraction"
+MODEL_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
 
 _MAX_FILE_BYTES = 20 * 1024 * 1024  # 20 MB
 _ALLOWED_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
-_TIMEOUT_SECONDS = 30
+_TIMEOUT_SECONDS = 120
 
 _EXTRACT_PROMPT = (
     "You are an OCR agent for Indian kirana store invoices. "
@@ -92,23 +92,14 @@ def _dict_to_invoice(data: dict) -> InvoiceJSON:
 
 
 def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
-    """Call MiniCPM-V via llama-cpp-python chat API with an image."""
-    import base64
-    b64 = base64.b64encode(image_bytes).decode()
-    response = llm.create_chat_completion(
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
-                    {"type": "text", "text": prompt},
-                ],
-            }
-        ],
-        max_tokens=2048,
-        temperature=0.0,
-    )
-    return response["choices"][0]["message"]["content"]
+    """Call MiniCPM-V via transformers chat API with an image."""
+    import io
+    from PIL import Image as PILImage
+
+    model, tokenizer = llm
+    image = PILImage.open(io.BytesIO(image_bytes)).convert("RGB")
+    msgs = [{"role": "user", "content": [image, prompt]}]
+    return model.chat(image=None, msgs=msgs, tokenizer=tokenizer, sampling=False, max_new_tokens=2048)
 
 
 def _extract_from_image(llm, image_bytes: bytes) -> Tuple[InvoiceJSON, list[str]]:

@@ -84,10 +84,10 @@ modal run finetune/train_minicpm5_1b.py
 ## HF Repos to Create
 
 After fine-tuning publishes, verify these exist:
-- `naazimsnh02/yolo26n-indian-fmcg-detection`
-- `naazimsnh02/minicpm-v-4-6-indian-invoice-extraction`
-- `naazimsnh02/minicpm5-1b-indian-fmcg-normalizer`
-- `naazimsnh02/kirana-detective-traces` (dataset — create manually before first audit run)
+- `build-small-hackathon/yolo26n-indian-fmcg-detection`
+- `build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction`
+- `build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer`
+- `build-small-hackathon/kirana-detective-traces` (dataset — create manually before first audit run)
 
 ---
 

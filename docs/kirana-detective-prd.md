@@ -413,7 +413,7 @@ This keeps the app far below the hackathon's 32B cap and within the Tiny Titan s
 
 **Platform:** Modal + Unsloth QLoRA (~2–3 hours training time)
 
-**Publish to:** `naazimsnh02/minicpm-v-4-6-indian-invoice-extraction`
+**Publish to:** `build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged`
 
 ---
 
@@ -426,7 +426,7 @@ This keeps the app far below the hackathon's 32B cap and within the Tiny Titan s
 
 **Export:** ONNX for local CPU inference
 
-**Publish to:** `naazimsnh02/yolo26n-indian-fmcg-detection`
+**Publish to:** `build-small-hackathon/yolo26n-indian-fmcg-detection`
 
 ---
 
@@ -435,7 +435,7 @@ This keeps the app far below the hackathon's 32B cap and within the Tiny Titan s
 
 **Dataset:** 2,000 synthetic (raw_name, normalized_name) pairs covering top 200 Indian FMCG SKUs
 
-**Publish to:** `naazimsnh02/minicpm5-1b-indian-fmcg-normalizer`
+**Publish to:** `build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer`
 
 ---
 

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-_HF_DATASET_REPO = "naazimsnh02/kirana-detective-traces"
+_HF_DATASET_REPO = "build-small-hackathon/kirana-detective-traces"
 MAX_RETRIES = 3
 BACKOFF_BASE_SECONDS = 2  # sleeps 2s, 4s, 8s on successive failures
 

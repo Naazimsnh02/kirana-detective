@@ -56,7 +56,7 @@ The total active model parameter budget is approximately 2.38B (1.3B + 1.08B + 0
 │  ┌──────────┐   ┌──────────────┐   ┌──────────────────────────┐   │
 │  │ SQLite   │   │ catalog.py   │   │ tracer.py                │   │
 │  │ storage  │   │ fmcg_catalog │   │ HF Hub dataset publisher │   │
-│  │ .db file │   │ .json (200)  │   │ naazimsnh02/kirana-...  │   │
+│  │ .db file │   │ .json (200)  │   │ build-small-hackathon/kirana-...  │   │
 │  └──────────┘   └──────────────┘   └──────────────────────────┘   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -170,11 +170,11 @@ class AuditOrchestrator:
 
 ```python
 class InvoiceExtractorAgent:
-    MODEL_REPO = "naazimsnh02/minicpm-v-4-6-indian-invoice-extraction"
+    MODEL_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
     AGENT_NAME = "Invoice_Extractor"
     AGENT_VERSION = "1.0.0"
 
-    def __init__(self, llm: Llama): ...
+    def __init__(self, llm): ...
 
     def extract(
         self,
@@ -187,7 +187,7 @@ class InvoiceExtractorAgent:
 
 ```python
 class ProductMatcherAgent:
-    MODEL_REPO = "naazimsnh02/minicpm5-1b-indian-fmcg-normalizer"
+    MODEL_REPO = "build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer"
     AGENT_NAME = "Product_Matcher"
     AGENT_VERSION = "1.0.0"
 
@@ -255,7 +255,7 @@ class PricingAgent:
 
 ```python
 class VisualCounterAgent:
-    MODEL_REPO = "naazimsnh02/yolo26n-indian-fmcg-detection"
+    MODEL_REPO = "build-small-hackathon/yolo26n-indian-fmcg-detection"
     AGENT_NAME = "Visual_Counter"
     AGENT_VERSION = "1.0.0"
 
@@ -312,7 +312,7 @@ class ReconciliationAgent:
 
 ```python
 class SavingsAgent:
-    MODEL_REPO = "naazimsnh02/minicpm5-1b-indian-fmcg-normalizer"
+    MODEL_REPO = "build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer"
     AGENT_NAME = "Savings_Agent"
     AGENT_VERSION = "1.0.0"
 
@@ -410,7 +410,7 @@ class FMCGCatalog:
 
 ```python
 class AgentTracer:
-    HF_DATASET_REPO = "naazimsnh02/kirana-detective-traces"
+    HF_DATASET_REPO = "build-small-hackathon/kirana-detective-traces"
     MAX_RETRIES = 3
     BACKOFF_BASE_SECONDS = 2.0
 
@@ -991,27 +991,23 @@ def load_models() -> dict:
     Downloads are skipped if cached files exist.
     """
 
-    # --- Agent 1: MiniCPM-V 4.6 (vision) ---
-    vision_gguf_path = hf_hub_download(
-        repo_id="naazimsnh02/minicpm-v-4-6-indian-invoice-extraction",
-        filename="model.gguf",       # Q4_K_M quantized
+    # --- Agent 1: MiniCPM-V 4.6 (vision, merged weights via transformers) ---
+    _vision_model = AutoModel.from_pretrained(
+        "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged",
+        trust_remote_code=True,
+        torch_dtype=torch.bfloat16,
+        device_map="auto",
     )
-    clip_model_path = hf_hub_download(
-        repo_id="naazimsnh02/minicpm-v-4-6-indian-invoice-extraction",
-        filename="mmproj.gguf",      # Vision encoder projection weights
+    _vision_model.eval()
+    _vision_tokenizer = AutoTokenizer.from_pretrained(
+        "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged",
+        trust_remote_code=True,
     )
-    chat_handler = MiniCPMv26ChatHandler(clip_model_path=clip_model_path)
-    vision_llm = Llama(
-        model_path=vision_gguf_path,
-        chat_handler=chat_handler,
-        n_ctx=4096,
-        n_threads=4,
-        verbose=False,
-    )
+    vision_llm = (_vision_model, _vision_tokenizer)
 
     # --- Agents 2 & 6: MiniCPM5-1B (text) ---
     text_gguf_path = hf_hub_download(
-        repo_id="naazimsnh02/minicpm5-1b-indian-fmcg-normalizer",
+        repo_id="build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer",
         filename="model.gguf",       # Q4_K_M quantized
     )
     text_llm = Llama(
@@ -1023,11 +1019,11 @@ def load_models() -> dict:
 
     # --- Agent 4: YOLO26n ONNX ---
     onnx_path = hf_hub_download(
-        repo_id="naazimsnh02/yolo26n-indian-fmcg-detection",
+        repo_id="build-small-hackathon/yolo26n-indian-fmcg-detection",
         filename="yolo26n_fmcg.onnx",
     )
     class_names_path = hf_hub_download(
-        repo_id="naazimsnh02/yolo26n-indian-fmcg-detection",
+        repo_id="build-small-hackathon/yolo26n-indian-fmcg-detection",
         filename="class_names.json",
     )
     ort_session = onnxruntime.InferenceSession(
