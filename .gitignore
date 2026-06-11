@@ -15,7 +15,6 @@ __pycache__/
 
 # Generated data — do not commit
 data/synthetic_invoices/
-data/fmcg_catalog.json
 
 # Real invoice samples — potentially sensitive
 data/sample_invoices/*.jpg

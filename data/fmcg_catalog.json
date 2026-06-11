@@ -1,0 +1,2835 @@
+[
+  {
+    "product_id": "parle_g_80g",
+    "canonical_name": "Parle-G Biscuit 80g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "PARLE G 80G",
+      "PARLEG 80",
+      "P-G 80GM",
+      "PARLE-G 80G",
+      "PG 80",
+      "PARLE G 80"
+    ]
+  },
+  {
+    "product_id": "parle_g_250g",
+    "canonical_name": "Parle-G Biscuit 250g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "PARLE G 250G",
+      "PARLEG 250",
+      "PG 250",
+      "P-G 250GM",
+      "PARLE G 250"
+    ]
+  },
+  {
+    "product_id": "parle_g_500g",
+    "canonical_name": "Parle-G Biscuit 500g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "PARLE G 500G",
+      "PARLEG 500",
+      "PG 500",
+      "P-G 500GM",
+      "PARLE G 500"
+    ]
+  },
+  {
+    "product_id": "good_day_cashew_100g",
+    "canonical_name": "Britannia Good Day Cashew Cookies 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "GD DAY CSH 100G",
+      "GOOD DAY 100G",
+      "GOODDAY CSH 100",
+      "BRTNA GD 100G",
+      "GD CSH 100"
+    ]
+  },
+  {
+    "product_id": "good_day_butter_150g",
+    "canonical_name": "Britannia Good Day Butter Cookies 150g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "GD DAY BTR 150G",
+      "GOOD DAY BTR 150G",
+      "GOODDAY BUTTR 150",
+      "GD BTR 150"
+    ]
+  },
+  {
+    "product_id": "good_day_choco_75g",
+    "canonical_name": "Britannia Good Day Choco Chip Cookies 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "GD DAY CHOCO 75G",
+      "GOODDAY CC 75",
+      "GD CHOCO 75G",
+      "BRTNA GD CC 75"
+    ]
+  },
+  {
+    "product_id": "marie_light_100g",
+    "canonical_name": "Britannia Marie Light 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "MARIE LT 100G",
+      "MARIE 100G",
+      "MRL 100",
+      "BRTNA MRL 100G",
+      "MARIE LIGHT 100"
+    ]
+  },
+  {
+    "product_id": "marie_light_200g",
+    "canonical_name": "Britannia Marie Light 200g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "MARIE LT 200G",
+      "MARIE 200G",
+      "MRL 200",
+      "BRTNA MRL 200G",
+      "MARIE LIGHT 200"
+    ]
+  },
+  {
+    "product_id": "bourbon_cream_100g",
+    "canonical_name": "Britannia Bourbon Cream Biscuit 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "BOURBON 100G",
+      "BRBN 100G",
+      "BRTNA BRBN 100",
+      "BOURBON CRME 100",
+      "BRB 100"
+    ]
+  },
+  {
+    "product_id": "bourbon_cream_150g",
+    "canonical_name": "Britannia Bourbon Cream Biscuit 150g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "BOURBON 150G",
+      "BRBN 150G",
+      "BRTNA BRBN 150",
+      "BOURBON CRME 150"
+    ]
+  },
+  {
+    "product_id": "monaco_salted_75g",
+    "canonical_name": "Parle Monaco Salted Biscuit 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "MONACO 75G",
+      "MNCO 75",
+      "PARLE MONACO 75",
+      "MON SLT 75G"
+    ]
+  },
+  {
+    "product_id": "monaco_salted_200g",
+    "canonical_name": "Parle Monaco Salted Biscuit 200g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "MONACO 200G",
+      "MNCO 200",
+      "PARLE MONACO 200",
+      "MON SLT 200G"
+    ]
+  },
+  {
+    "product_id": "krackjack_100g",
+    "canonical_name": "Parle Krackjack Sweet & Salt Biscuit 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "KRACKJACK 100G",
+      "KJ 100G",
+      "KRCK JCK 100",
+      "PARLE KJ 100",
+      "KRKJK 100"
+    ]
+  },
+  {
+    "product_id": "krackjack_200g",
+    "canonical_name": "Parle Krackjack Sweet & Salt Biscuit 200g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "KRACKJACK 200G",
+      "KJ 200G",
+      "KRCK JCK 200",
+      "PARLE KJ 200"
+    ]
+  },
+  {
+    "product_id": "hide_n_seek_100g",
+    "canonical_name": "Parle Hide & Seek Choco Chip Cookies 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "HIDE N SEEK 100G",
+      "H&S 100G",
+      "HNS 100",
+      "HIDE SEEK 100",
+      "H N S 100G"
+    ]
+  },
+  {
+    "product_id": "nutrichoice_100g",
+    "canonical_name": "Britannia NutriChoice Digestive Biscuit 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "NUTRICHOICE 100G",
+      "NC DIGT 100",
+      "BRTNA NC 100",
+      "NUTRI CHOICE 100G"
+    ]
+  },
+  {
+    "product_id": "oreo_original_120g",
+    "canonical_name": "Cadbury Oreo Original Biscuit 120g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Cadbury",
+    "common_aliases": [
+      "OREO 120G",
+      "OREO ORIG 120",
+      "CADBURY OREO 120",
+      "OREO BIS 120G"
+    ]
+  },
+  {
+    "product_id": "milk_bikis_75g",
+    "canonical_name": "Britannia Milk Bikis Biscuit 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "MILK BIKIS 75G",
+      "MLK BKIS 75",
+      "MK BKIS 75",
+      "BRTNA MB 75G"
+    ]
+  },
+  {
+    "product_id": "sunfeast_marie_200g",
+    "canonical_name": "ITC Sunfeast Marie Biscuit 200g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "ITC",
+    "common_aliases": [
+      "SUNFEAST MARIE 200G",
+      "SF MARIE 200",
+      "ITC MARIE 200G",
+      "SNFST MR 200"
+    ]
+  },
+  {
+    "product_id": "tiger_glucose_150g",
+    "canonical_name": "Britannia Tiger Glucose Biscuit 150g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "TIGER 150G",
+      "TGR GLU 150",
+      "BRTNA TIGER 150",
+      "TGR 150G"
+    ]
+  },
+  {
+    "product_id": "little_hearts_75g",
+    "canonical_name": "Britannia Little Hearts Biscuit 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "LTL HEARTS 75G",
+      "LH 75G",
+      "BRTNA LH 75",
+      "LITTLE HRT 75G"
+    ]
+  },
+  {
+    "product_id": "50_50_maska_chaska_75g",
+    "canonical_name": "Parle 50-50 Maska Chaska Biscuit 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "50 50 75G",
+      "5050 75G",
+      "MASKA CHASKA 75G",
+      "PARLE 5050 75"
+    ]
+  },
+  {
+    "product_id": "sunfeast_dark_fantasy_75g",
+    "canonical_name": "ITC Sunfeast Dark Fantasy Choco Fills 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "ITC",
+    "common_aliases": [
+      "DARK FANTASY 75G",
+      "DF 75G",
+      "SF DF 75",
+      "DARK FNT 75G"
+    ]
+  },
+  {
+    "product_id": "digestive_marie_200g",
+    "canonical_name": "McVities Digestive Biscuit 200g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "McVities",
+    "common_aliases": [
+      "MCVITIES 200G",
+      "DIGT 200G",
+      "MCVT DIG 200",
+      "DIGESTIVE 200G"
+    ]
+  },
+  {
+    "product_id": "good_day_dry_fruit_150g",
+    "canonical_name": "Britannia Good Day Dry Fruit Cookies 150g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Britannia",
+    "common_aliases": [
+      "GD DAY DRY FRT 150G",
+      "GOODDAY DF 150",
+      "GD DF 150G"
+    ]
+  },
+  {
+    "product_id": "parle_fab_64g",
+    "canonical_name": "Parle Fab! Kool Biscuit 64g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "PARLE FAB 64G",
+      "FAB 64G",
+      "FAB KOOL 64",
+      "PARLE FAB! 64"
+    ]
+  },
+  {
+    "product_id": "glucose_biscuit_250g",
+    "canonical_name": "Parle Glucose Biscuit 250g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Parle",
+    "common_aliases": [
+      "GLUCOSE 250G",
+      "GLU BISC 250",
+      "PARLE GLU 250G",
+      "GLCOSE 250"
+    ]
+  },
+  {
+    "product_id": "unibic_oatmeal_75g",
+    "canonical_name": "Unibic Oatmeal Cookies 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "Unibic",
+    "common_aliases": [
+      "UNIBIC OATMEAL 75G",
+      "UNB OAT 75",
+      "OATMEAL 75G",
+      "UNIBIC 75G"
+    ]
+  },
+  {
+    "product_id": "chocobakes_75g",
+    "canonical_name": "ITC Sunfeast Choco Bakes Choco Fills 75g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "ITC",
+    "common_aliases": [
+      "CHOCOBAKES 75G",
+      "CHOCO BAKES 75",
+      "SF CB 75G",
+      "CHOCOBKS 75"
+    ]
+  },
+  {
+    "product_id": "nice_coconut_100g",
+    "canonical_name": "Sunfeast Nice Coconut Biscuit 100g",
+    "hsn_code": "1905",
+    "gst_rate": 18,
+    "category": "biscuits",
+    "brand": "ITC",
+    "common_aliases": [
+      "NICE 100G",
+      "NICE COCNT 100",
+      "SF NICE 100G",
+      "NICE BIS 100"
+    ]
+  },
+  {
+    "product_id": "maggi_masala_70g",
+    "canonical_name": "Nestle Maggi Masala Noodles 70g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Nestle",
+    "common_aliases": [
+      "MAGGI 70G",
+      "MAGGI NDL 70",
+      "MAGGI MSL 70G",
+      "MAGGI MASALA 70",
+      "MGI 70G",
+      "MAGGI 70GM"
+    ]
+  },
+  {
+    "product_id": "maggi_masala_140g",
+    "canonical_name": "Nestle Maggi Masala Noodles 140g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Nestle",
+    "common_aliases": [
+      "MAGGI 140G",
+      "MAGGI NDL 140",
+      "MAGGI MSL 140G",
+      "MAGGI MASALA 140",
+      "MGI 140G"
+    ]
+  },
+  {
+    "product_id": "maggi_atta_noodles_80g",
+    "canonical_name": "Nestle Maggi Atta Noodles 80g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Nestle",
+    "common_aliases": [
+      "MAGGI ATTA 80G",
+      "MAGGI ATT NDL 80",
+      "MGI ATTA 80",
+      "MAGGI ATTA NDL 80G"
+    ]
+  },
+  {
+    "product_id": "maggi_chicken_70g",
+    "canonical_name": "Nestle Maggi Chicken Noodles 70g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Nestle",
+    "common_aliases": [
+      "MAGGI CHKN 70G",
+      "MAGGI CHICKEN 70",
+      "MGI CHK 70G",
+      "MAGGI CHN NDL 70"
+    ]
+  },
+  {
+    "product_id": "yippee_magic_masala_70g",
+    "canonical_name": "ITC Yippee Magic Masala Noodles 70g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "ITC",
+    "common_aliases": [
+      "YIPPEE 70G",
+      "YPE MSL 70",
+      "YIPPEE MAGIC 70G",
+      "ITC YIPPEE 70",
+      "YPPE NDL 70"
+    ]
+  },
+  {
+    "product_id": "yippee_mood_masala_70g",
+    "canonical_name": "ITC Yippee Mood Masala Noodles 70g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "ITC",
+    "common_aliases": [
+      "YIPPEE MOOD 70G",
+      "YPPE MD 70",
+      "YIPPEE MOOD 70",
+      "ITC YPPE 70G"
+    ]
+  },
+  {
+    "product_id": "yippee_multipack_240g",
+    "canonical_name": "ITC Yippee Noodles Multipack 240g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "ITC",
+    "common_aliases": [
+      "YIPPEE 4PK 240G",
+      "YPPE MULTI 240",
+      "YIPPEE PACK 240G",
+      "YPE 240G"
+    ]
+  },
+  {
+    "product_id": "top_ramen_masala_70g",
+    "canonical_name": "Nissin Top Ramen Masala Noodles 70g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Nissin",
+    "common_aliases": [
+      "TOP RAMEN 70G",
+      "TOP RMN MSL 70",
+      "T RAMEN 70G",
+      "TOP RMNN 70"
+    ]
+  },
+  {
+    "product_id": "knorr_soupy_noodles_43g",
+    "canonical_name": "Knorr Chicken Soupy Noodles 43g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Unilever",
+    "common_aliases": [
+      "KNORR SOUPY 43G",
+      "KNORR NOODLES 43",
+      "KNR SOUP NDL 43",
+      "KNORR 43G"
+    ]
+  },
+  {
+    "product_id": "wai_wai_noodles_75g",
+    "canonical_name": "Wai Wai Quick Noodles Masala 75g",
+    "hsn_code": "1902",
+    "gst_rate": 18,
+    "category": "noodles",
+    "brand": "Wai Wai",
+    "common_aliases": [
+      "WAI WAI 75G",
+      "WAIWAI 75G",
+      "WAI WAI MSL 75",
+      "WAIWAI NDL 75G"
+    ]
+  },
+  {
+    "product_id": "aashirvaad_atta_1kg",
+    "canonical_name": "Aashirvaad Whole Wheat Atta 1kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "ITC",
+    "common_aliases": [
+      "AASHIRVAAD 1KG",
+      "ASHIRWAAD ATTA 1KG",
+      "ASHRVD ATTA 1K",
+      "AASHR ATT 1KG",
+      "ASH ATTA 1KG"
+    ]
+  },
+  {
+    "product_id": "aashirvaad_atta_5kg",
+    "canonical_name": "Aashirvaad Whole Wheat Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "ITC",
+    "common_aliases": [
+      "AASHIRVAAD 5KG",
+      "ASHIRWAAD ATTA 5KG",
+      "ASHRVD ATTA 5K",
+      "AASHR ATT 5KG"
+    ]
+  },
+  {
+    "product_id": "aashirvaad_atta_10kg",
+    "canonical_name": "Aashirvaad Whole Wheat Atta 10kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "ITC",
+    "common_aliases": [
+      "AASHIRVAAD 10KG",
+      "ASHIRWAAD ATTA 10KG",
+      "ASHRVD 10K",
+      "AASHR ATT 10KG"
+    ]
+  },
+  {
+    "product_id": "annapurna_atta_1kg",
+    "canonical_name": "Annapurna Atta 1kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "Unilever",
+    "common_aliases": [
+      "ANNAPURNA 1KG",
+      "ANNA ATTA 1KG",
+      "ANNAPRNA 1K",
+      "ANN ATT 1KG",
+      "ANAPURNA 1KG"
+    ]
+  },
+  {
+    "product_id": "annapurna_atta_5kg",
+    "canonical_name": "Annapurna Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "Unilever",
+    "common_aliases": [
+      "ANNAPURNA 5KG",
+      "ANNA ATTA 5KG",
+      "ANNAPRNA 5K",
+      "ANN ATT 5KG"
+    ]
+  },
+  {
+    "product_id": "pillsbury_atta_5kg",
+    "canonical_name": "Pillsbury Chakki Fresh Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "General Mills",
+    "common_aliases": [
+      "PILLSBURY 5KG",
+      "PILSB ATT 5KG",
+      "PILSBURY ATTA 5K",
+      "PILLS ATT 5KG"
+    ]
+  },
+  {
+    "product_id": "shakti_bhog_atta_5kg",
+    "canonical_name": "Shakti Bhog Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "Shakti Bhog",
+    "common_aliases": [
+      "SHAKTI BHOG 5KG",
+      "SB ATTA 5KG",
+      "SHKT BHOG 5K",
+      "SHAKTI ATT 5KG"
+    ]
+  },
+  {
+    "product_id": "fortune_atta_5kg",
+    "canonical_name": "Fortune Chakki Fresh Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "Adani Wilmar",
+    "common_aliases": [
+      "FORTUNE ATTA 5KG",
+      "FRTN ATT 5KG",
+      "FORTUNE CHAKKI 5K",
+      "FRTN ATTA 5KG"
+    ]
+  },
+  {
+    "product_id": "patanjali_atta_5kg",
+    "canonical_name": "Patanjali Atta 5kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "Patanjali",
+    "common_aliases": [
+      "PATANJALI 5KG",
+      "PTNJLI ATT 5KG",
+      "PATANJALI ATTA 5K",
+      "PTNJ ATT 5KG"
+    ]
+  },
+  {
+    "product_id": "aashirvaad_multigrain_1kg",
+    "canonical_name": "Aashirvaad Multigrain Atta 1kg",
+    "hsn_code": "1101",
+    "gst_rate": 5,
+    "category": "atta_flour",
+    "brand": "ITC",
+    "common_aliases": [
+      "AASHIRVAAD MULTI 1KG",
+      "ASHRVD MG ATTA 1K",
+      "AASHR MG ATT 1KG",
+      "ASH MULTI ATT 1KG"
+    ]
+  },
+  {
+    "product_id": "amul_butter_100g",
+    "canonical_name": "Amul Butter 100g",
+    "hsn_code": "0405",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL BTR 100G",
+      "AMUL BUTTER 100",
+      "AMUL BUTR 100G",
+      "BTR 100G AMUL"
+    ]
+  },
+  {
+    "product_id": "amul_butter_500g",
+    "canonical_name": "Amul Butter 500g",
+    "hsn_code": "0405",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL BTR 500G",
+      "AMUL BUTTER 500",
+      "AMUL BUTR 500G",
+      "BTR 500G AMUL"
+    ]
+  },
+  {
+    "product_id": "amul_lite_butter_100g",
+    "canonical_name": "Amul Lite Low Fat Butter 100g",
+    "hsn_code": "0405",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL LITE BTR 100G",
+      "AMUL LT BUTTER 100",
+      "AMUL LITE BUTR 100"
+    ]
+  },
+  {
+    "product_id": "amul_cheese_slices_200g",
+    "canonical_name": "Amul Cheese Slices 200g",
+    "hsn_code": "0406",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL CHSE SLC 200G",
+      "AMUL CHEESE 200",
+      "AMUL SLICED CHSE 200",
+      "AMUL CSE 200G",
+      "AMUL CH SL 200"
+    ]
+  },
+  {
+    "product_id": "amul_processed_cheese_200g",
+    "canonical_name": "Amul Processed Cheese Block 200g",
+    "hsn_code": "0406",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL PROC CHSE 200G",
+      "AMUL CHEESE BLK 200",
+      "AMUL CHSE BLK 200G"
+    ]
+  },
+  {
+    "product_id": "amul_cheese_spread_200g",
+    "canonical_name": "Amul Cheese Spread 200g",
+    "hsn_code": "0406",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL CHSE SPD 200G",
+      "AMUL CHEESE SPREAD 200",
+      "AMUL CSE SPRD 200G"
+    ]
+  },
+  {
+    "product_id": "mother_dairy_dahi_400g",
+    "canonical_name": "Mother Dairy Fresh Dahi 400g",
+    "hsn_code": "0403",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Mother Dairy",
+    "common_aliases": [
+      "MD DAHI 400G",
+      "MOTHER DAIRY CURD 400",
+      "MD CURD 400G",
+      "MTH DRY DHI 400"
+    ]
+  },
+  {
+    "product_id": "mother_dairy_dahi_1kg",
+    "canonical_name": "Mother Dairy Fresh Dahi 1kg",
+    "hsn_code": "0403",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Mother Dairy",
+    "common_aliases": [
+      "MD DAHI 1KG",
+      "MOTHER DAIRY CURD 1KG",
+      "MD CURD 1K",
+      "MTH DRY DHI 1KG"
+    ]
+  },
+  {
+    "product_id": "amul_masti_dahi_200g",
+    "canonical_name": "Amul Masti Dahi 200g",
+    "hsn_code": "0403",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL DAHI 200G",
+      "AMUL CURD 200G",
+      "AMUL MASTI 200",
+      "AMUL DHI 200G"
+    ]
+  },
+  {
+    "product_id": "amul_masti_dahi_400g",
+    "canonical_name": "Amul Masti Dahi 400g",
+    "hsn_code": "0403",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL DAHI 400G",
+      "AMUL CURD 400G",
+      "AMUL MASTI 400",
+      "AMUL DHI 400G"
+    ]
+  },
+  {
+    "product_id": "amul_pure_ghee_500ml",
+    "canonical_name": "Amul Pure Ghee 500ml",
+    "hsn_code": "0405",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL GHEE 500ML",
+      "AMUL GHE 500ML",
+      "AMUL PURE GHE 500",
+      "AMUL GHI 500ML"
+    ]
+  },
+  {
+    "product_id": "amul_pure_ghee_1l",
+    "canonical_name": "Amul Pure Ghee 1L",
+    "hsn_code": "0405",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL GHEE 1L",
+      "AMUL GHE 1LTR",
+      "AMUL PURE GHE 1L",
+      "AMUL GHI 1LTR"
+    ]
+  },
+  {
+    "product_id": "mother_dairy_paneer_200g",
+    "canonical_name": "Mother Dairy Paneer 200g",
+    "hsn_code": "0406",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Mother Dairy",
+    "common_aliases": [
+      "MD PANEER 200G",
+      "MTH DRY PNR 200",
+      "MOTHER DAIRY PNEER 200",
+      "MD PNR 200G"
+    ]
+  },
+  {
+    "product_id": "amul_fresh_paneer_200g",
+    "canonical_name": "Amul Fresh Paneer 200g",
+    "hsn_code": "0406",
+    "gst_rate": 5,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL PANEER 200G",
+      "AMUL PNR 200G",
+      "AMUL PANIR 200",
+      "AMUL PNR 200"
+    ]
+  },
+  {
+    "product_id": "amul_taaza_milk_1l",
+    "canonical_name": "Amul Taaza Toned Milk 1L",
+    "hsn_code": "0401",
+    "gst_rate": 0,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL TAAZA 1L",
+      "AMUL MILK 1LTR",
+      "AMUL TAZA MILK 1L",
+      "AMUL TZ 1L"
+    ]
+  },
+  {
+    "product_id": "amul_gold_milk_1l",
+    "canonical_name": "Amul Gold Full Cream Milk 1L",
+    "hsn_code": "0401",
+    "gst_rate": 0,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL GOLD 1L",
+      "AMUL GOLD MILK 1LTR",
+      "AMUL GLD MLK 1L",
+      "AMUL GOLD 1LTR"
+    ]
+  },
+  {
+    "product_id": "mother_dairy_slim_milk_1l",
+    "canonical_name": "Mother Dairy Slim Toned Milk 1L",
+    "hsn_code": "0401",
+    "gst_rate": 0,
+    "category": "dairy",
+    "brand": "Mother Dairy",
+    "common_aliases": [
+      "MD SLIM MILK 1L",
+      "MTH DRY SLIM 1LTR",
+      "MOTHER DAIRY SLIM 1L"
+    ]
+  },
+  {
+    "product_id": "amul_kool_milk_200ml",
+    "canonical_name": "Amul Kool Flavoured Milk 200ml",
+    "hsn_code": "0402",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL KOOL 200ML",
+      "AMUL KOOL MLK 200",
+      "AMUL COOL 200ML",
+      "AMUL KL 200ML"
+    ]
+  },
+  {
+    "product_id": "amul_tru_200ml",
+    "canonical_name": "Amul Tru Fruit Drink 200ml",
+    "hsn_code": "0402",
+    "gst_rate": 12,
+    "category": "dairy",
+    "brand": "Amul",
+    "common_aliases": [
+      "AMUL TRU 200ML",
+      "AMUL TRU DRK 200",
+      "AMUL TRU FRT 200ML"
+    ]
+  },
+  {
+    "product_id": "nestle_a_plus_milk_1l",
+    "canonical_name": "Nestle a+ Toned Milk 1L",
+    "hsn_code": "0401",
+    "gst_rate": 0,
+    "category": "dairy",
+    "brand": "Nestle",
+    "common_aliases": [
+      "NESTLE A+ 1L",
+      "NESTLE APLUS 1LTR",
+      "NSTLE A+ MLK 1L",
+      "NESTLE A PLUS 1L"
+    ]
+  },
+  {
+    "product_id": "surf_excel_500g",
+    "canonical_name": "Surf Excel Washing Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SURF EXCEL 500G",
+      "SURF XL 500G",
+      "SURF 500G",
+      "SF XL 500G",
+      "SURF EXCL 500G"
+    ]
+  },
+  {
+    "product_id": "surf_excel_1kg",
+    "canonical_name": "Surf Excel Washing Powder 1kg",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SURF EXCEL 1KG",
+      "SURF XL 1K",
+      "SURF 1KG",
+      "SF XL 1KG",
+      "SURF EXCL 1KG"
+    ]
+  },
+  {
+    "product_id": "surf_excel_2kg",
+    "canonical_name": "Surf Excel Washing Powder 2kg",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SURF EXCEL 2KG",
+      "SURF XL 2K",
+      "SURF 2KG",
+      "SF XL 2KG",
+      "SURF EXCL 2KG"
+    ]
+  },
+  {
+    "product_id": "surf_excel_easy_wash_500g",
+    "canonical_name": "Surf Excel Easy Wash Detergent Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SURF EASY WASH 500G",
+      "SURF EZ 500G",
+      "SURF EZWSH 500",
+      "SF EW 500G"
+    ]
+  },
+  {
+    "product_id": "surf_excel_matic_1kg",
+    "canonical_name": "Surf Excel Matic Front Load Powder 1kg",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SURF MATIC 1KG",
+      "SURF MTIC 1K",
+      "SF MATIC 1KG",
+      "SURF EXCEL MATIC 1KG"
+    ]
+  },
+  {
+    "product_id": "rin_powder_500g",
+    "canonical_name": "Rin Washing Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "RIN 500G",
+      "RIN POWD 500G",
+      "RIN WP 500",
+      "RIN PWD 500G"
+    ]
+  },
+  {
+    "product_id": "rin_powder_1kg",
+    "canonical_name": "Rin Washing Powder 1kg",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "RIN 1KG",
+      "RIN POWD 1KG",
+      "RIN WP 1K",
+      "RIN PWD 1KG"
+    ]
+  },
+  {
+    "product_id": "rin_bar_250g",
+    "canonical_name": "Rin Detergent Bar 250g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "RIN BAR 250G",
+      "RIN DTRGNT BAR 250",
+      "RIN B 250G",
+      "RIN 250GM BAR"
+    ]
+  },
+  {
+    "product_id": "wheel_powder_500g",
+    "canonical_name": "Wheel Active Washing Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "WHEEL 500G",
+      "WHEEL WP 500",
+      "WHL POWD 500G",
+      "WHEEL ACTIVE 500"
+    ]
+  },
+  {
+    "product_id": "tide_plus_500g",
+    "canonical_name": "Tide Plus Extra Power Washing Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "TIDE 500G",
+      "TIDE PLUS 500G",
+      "TIDE WP 500",
+      "TD PLUS 500G"
+    ]
+  },
+  {
+    "product_id": "ariel_powder_500g",
+    "canonical_name": "Ariel Matic Front Load Washing Powder 500g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "ARIEL 500G",
+      "ARIEL WP 500G",
+      "ARL POWD 500",
+      "ARIEL MATIC 500"
+    ]
+  },
+  {
+    "product_id": "vim_bar_200g",
+    "canonical_name": "Vim Dishwash Bar 200g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "VIM 200G",
+      "VIM BAR 200G",
+      "VIM DW 200",
+      "VIM DSHWSH 200G"
+    ]
+  },
+  {
+    "product_id": "vim_bar_250g",
+    "canonical_name": "Vim Dishwash Bar 250g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "VIM 250G",
+      "VIM BAR 250G",
+      "VIM DW 250",
+      "VIM DSHWSH 250G"
+    ]
+  },
+  {
+    "product_id": "vim_liquid_500ml",
+    "canonical_name": "Vim Dishwash Liquid 500ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "VIM LIQ 500ML",
+      "VIM LIQUID 500",
+      "VIM DSHWSH LQ 500",
+      "VIM LQ 500ML"
+    ]
+  },
+  {
+    "product_id": "pril_liquid_500ml",
+    "canonical_name": "Pril Dishwash Liquid 500ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Henkel",
+    "common_aliases": [
+      "PRIL 500ML",
+      "PRIL DW 500",
+      "PRIL LIQUID 500ML",
+      "PRL LQ 500"
+    ]
+  },
+  {
+    "product_id": "exo_bar_200g",
+    "canonical_name": "Exo Dishwash Bar 200g",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Jyothy Labs",
+    "common_aliases": [
+      "EXO 200G",
+      "EXO DW BAR 200",
+      "EXO DSHWSH 200G",
+      "EXO 200GM"
+    ]
+  },
+  {
+    "product_id": "harpic_pp_500ml",
+    "canonical_name": "Harpic Power Plus Toilet Cleaner 500ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "HARPIC 500ML",
+      "HPC PP 500",
+      "HARPIC PP 500ML",
+      "HRPC 500ML",
+      "HARPIC 500"
+    ]
+  },
+  {
+    "product_id": "harpic_pp_1l",
+    "canonical_name": "Harpic Power Plus Toilet Cleaner 1L",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "HARPIC 1L",
+      "HPC PP 1LTR",
+      "HARPIC PP 1L",
+      "HRPC 1LTR",
+      "HARPIC 1LTR"
+    ]
+  },
+  {
+    "product_id": "harpic_10x_500ml",
+    "canonical_name": "Harpic 10x Toilet Cleaner 500ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "HARPIC 10X 500ML",
+      "HPC 10X 500",
+      "HARPIC TEN X 500",
+      "HRPC 10X 500ML"
+    ]
+  },
+  {
+    "product_id": "lizol_500ml",
+    "canonical_name": "Lizol Disinfectant Floor Cleaner 500ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "LIZOL 500ML",
+      "LIZOL FLOOR 500",
+      "LZL 500ML",
+      "LIZOL DISINF 500"
+    ]
+  },
+  {
+    "product_id": "domex_500ml",
+    "canonical_name": "Domex Toilet Cleaner 500ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "DOMEX 500ML",
+      "DOMEX TC 500",
+      "DMX 500ML",
+      "DOMEX TOILET 500"
+    ]
+  },
+  {
+    "product_id": "dettol_handwash_200ml",
+    "canonical_name": "Dettol Handwash 200ml",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "DETTOL HW 200ML",
+      "DETTOL HAND WASH 200",
+      "DTL HW 200",
+      "DETTOL HWS 200ML",
+      "DTL H/WASH 200"
+    ]
+  },
+  {
+    "product_id": "dettol_handwash_250ml",
+    "canonical_name": "Dettol Handwash 250ml",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "DETTOL HW 250ML",
+      "DETTOL HAND WASH 250",
+      "DTL HW 250",
+      "DETTOL HWS 250ML"
+    ]
+  },
+  {
+    "product_id": "lifebuoy_handwash_250ml",
+    "canonical_name": "Lifebuoy Total 10 Handwash 250ml",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LIFEBUOY HW 250ML",
+      "LFB HW 250",
+      "LIFEBUY HND WSH 250",
+      "LIFEBUOY H/WASH 250"
+    ]
+  },
+  {
+    "product_id": "lifebuoy_handwash_refill_750ml",
+    "canonical_name": "Lifebuoy Total Handwash Refill 750ml",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LFB HW RFIL 750ML",
+      "LIFEBUOY REFILL 750",
+      "LFB RFLL 750ML"
+    ]
+  },
+  {
+    "product_id": "mortein_spray_425ml",
+    "canonical_name": "Mortein Insta5 All Insect Killer Spray 425ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "MORTEIN 425ML",
+      "MRTN SPRAY 425",
+      "MORTEIN SPRAY 425ML",
+      "MRTEIN 425ML"
+    ]
+  },
+  {
+    "product_id": "good_knight_45ml",
+    "canonical_name": "Good Knight Fast Card Mosquito Liquid 45ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Godrej",
+    "common_aliases": [
+      "GOOD KNIGHT 45ML",
+      "GK LIQUID 45",
+      "GD KNIGHT 45ML",
+      "GOOD KNGT 45ML"
+    ]
+  },
+  {
+    "product_id": "scotch_brite_sponge",
+    "canonical_name": "Scotch-Brite Scrub Sponge 1pc",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "3M",
+    "common_aliases": [
+      "SCOTCH BRITE 1PC",
+      "SB SPONGE 1PC",
+      "SCT BRITE SPONGE",
+      "SCOTCH BRIT 1P"
+    ]
+  },
+  {
+    "product_id": "odonil_room_freshener_75g",
+    "canonical_name": "Odonil Room Freshener 75g",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Dabur",
+    "common_aliases": [
+      "ODONIL 75G",
+      "ODNL 75G",
+      "ODONIL ROOM 75",
+      "ODONIL FRSH 75G"
+    ]
+  },
+  {
+    "product_id": "comfort_fabric_220ml",
+    "canonical_name": "Comfort Fabric Conditioner 220ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "COMFORT 220ML",
+      "CMFT FAB 220ML",
+      "COMFORT FABRIC 220",
+      "COMFT 220ML"
+    ]
+  },
+  {
+    "product_id": "ezee_liquid_500ml",
+    "canonical_name": "Ezee Liquid Detergent 500ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Godrej",
+    "common_aliases": [
+      "EZEE 500ML",
+      "EZEE LIQUID 500",
+      "EZE DET 500ML",
+      "EZEE LQ 500ML"
+    ]
+  },
+  {
+    "product_id": "hit_spray_400ml",
+    "canonical_name": "Hit Flying Insect Killer Spray 400ml",
+    "hsn_code": "3808",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Godrej",
+    "common_aliases": [
+      "HIT 400ML",
+      "HIT SPRAY 400",
+      "HIT INSECT 400ML",
+      "HIT 400"
+    ]
+  },
+  {
+    "product_id": "airwick_refill_250ml",
+    "canonical_name": "Air Wick Fresh Matic Refill 250ml",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "AIRWICK 250ML",
+      "AIR WICK 250ML",
+      "AIRWCK RFIL 250",
+      "AIR WCK 250ML"
+    ]
+  },
+  {
+    "product_id": "prill_liquid_250ml",
+    "canonical_name": "Pril Lemon Dishwash Liquid 250ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Henkel",
+    "common_aliases": [
+      "PRIL 250ML",
+      "PRIL LMN 250ML",
+      "PRL LQ 250",
+      "PRIL LEMON 250"
+    ]
+  },
+  {
+    "product_id": "robin_blue_125ml",
+    "canonical_name": "Robin Blue Fabric Whitener 125ml",
+    "hsn_code": "3402",
+    "gst_rate": 18,
+    "category": "home_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "ROBIN BLUE 125ML",
+      "ROBIN 125ML",
+      "RBN BLUE 125",
+      "ROBIN BLU 125ML"
+    ]
+  },
+  {
+    "product_id": "colgate_strong_100g",
+    "canonical_name": "Colgate Strong Teeth Toothpaste 100g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Colgate",
+    "common_aliases": [
+      "COLGATE 100G",
+      "COLGAT STR 100G",
+      "COL STR TEETH 100",
+      "CLG 100G",
+      "COLGAT 100GM"
+    ]
+  },
+  {
+    "product_id": "colgate_strong_200g",
+    "canonical_name": "Colgate Strong Teeth Toothpaste 200g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Colgate",
+    "common_aliases": [
+      "COLGATE 200G",
+      "COLGAT STR 200G",
+      "COL STR TEETH 200",
+      "CLG 200G"
+    ]
+  },
+  {
+    "product_id": "colgate_maxfresh_150g",
+    "canonical_name": "Colgate MaxFresh Cool Mint Toothpaste 150g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Colgate",
+    "common_aliases": [
+      "COLGATE MAXFRESH 150G",
+      "COL MX FRSH 150",
+      "CLG MAXFRSH 150G",
+      "COLGATE MF 150"
+    ]
+  },
+  {
+    "product_id": "colgate_total_150g",
+    "canonical_name": "Colgate Total Toothpaste 150g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Colgate",
+    "common_aliases": [
+      "COLGATE TOTAL 150G",
+      "COL TOTAL 150",
+      "CLG TTL 150G",
+      "COLGATE TTL 150"
+    ]
+  },
+  {
+    "product_id": "colgate_sensitive_80g",
+    "canonical_name": "Colgate Sensitive Toothpaste 80g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Colgate",
+    "common_aliases": [
+      "COLGATE SENSITIVE 80G",
+      "COL SENS 80G",
+      "CLG SNSV 80G",
+      "COLGATE SENST 80"
+    ]
+  },
+  {
+    "product_id": "pepsodent_150g",
+    "canonical_name": "Pepsodent Germicheck Toothpaste 150g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "PEPSODENT 150G",
+      "PEPSODT 150G",
+      "PPSDNT 150G",
+      "PEPSODANT 150G",
+      "PEPSO 150GM"
+    ]
+  },
+  {
+    "product_id": "pepsodent_whitening_150g",
+    "canonical_name": "Pepsodent Whitening Toothpaste 150g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "PEPSODENT WHITE 150G",
+      "PPSDNT WH 150",
+      "PEPSO WHTNG 150G"
+    ]
+  },
+  {
+    "product_id": "close_up_150g",
+    "canonical_name": "Close Up Deep Action Toothpaste 150g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "CLOSE UP 150G",
+      "CLOSEUP 150G",
+      "CLZ UP 150G",
+      "CLOSE-UP 150GM"
+    ]
+  },
+  {
+    "product_id": "sensodyne_70g",
+    "canonical_name": "Sensodyne Sensitive Toothpaste 70g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Haleon",
+    "common_aliases": [
+      "SENSODYNE 70G",
+      "SNSDY 70G",
+      "SENSODNE 70G",
+      "SENSODYNE SENS 70"
+    ]
+  },
+  {
+    "product_id": "dabur_red_paste_200g",
+    "canonical_name": "Dabur Red Paste Toothpaste 200g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Dabur",
+    "common_aliases": [
+      "DABUR RED 200G",
+      "DABUR RED PASTE 200",
+      "DBR RED 200G",
+      "DABUR RED 200GM"
+    ]
+  },
+  {
+    "product_id": "himalaya_toothpaste_100g",
+    "canonical_name": "Himalaya Complete Care Toothpaste 100g",
+    "hsn_code": "3306",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Himalaya",
+    "common_aliases": [
+      "HIMALAYA TP 100G",
+      "HIM COMP CARE 100",
+      "HML TPASTE 100G",
+      "HIMALAYA 100G"
+    ]
+  },
+  {
+    "product_id": "lux_soap_100g",
+    "canonical_name": "Lux Soft Touch Beauty Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LUX 100G",
+      "LUX SOAP 100G",
+      "LX SOAP 100",
+      "LUX 100GM",
+      "LUX BAR 100G"
+    ]
+  },
+  {
+    "product_id": "lux_soap_150g",
+    "canonical_name": "Lux Soft Touch Beauty Soap 150g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LUX 150G",
+      "LUX SOAP 150G",
+      "LX SOAP 150",
+      "LUX 150GM"
+    ]
+  },
+  {
+    "product_id": "lifebuoy_soap_100g",
+    "canonical_name": "Lifebuoy Total Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LIFEBUOY 100G",
+      "LFB SOAP 100G",
+      "LIFEBUY 100G",
+      "LFB 100GM",
+      "LIFEBUOY SOAP 100"
+    ]
+  },
+  {
+    "product_id": "lifebuoy_soap_150g",
+    "canonical_name": "Lifebuoy Total Soap 150g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LIFEBUOY 150G",
+      "LFB SOAP 150G",
+      "LIFEBUY 150G",
+      "LFB 150GM"
+    ]
+  },
+  {
+    "product_id": "dettol_soap_75g",
+    "canonical_name": "Dettol Original Soap 75g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "DETTOL SOAP 75G",
+      "DETTOL 75G",
+      "DTL SOAP 75",
+      "DETTL SOAP 75G",
+      "DTL 75GM"
+    ]
+  },
+  {
+    "product_id": "dettol_soap_125g",
+    "canonical_name": "Dettol Original Soap 125g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Reckitt",
+    "common_aliases": [
+      "DETTOL SOAP 125G",
+      "DETTOL 125G",
+      "DTL SOAP 125",
+      "DETTL 125G"
+    ]
+  },
+  {
+    "product_id": "dove_soap_100g",
+    "canonical_name": "Dove Beauty Bar 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "DOVE 100G",
+      "DOVE SOAP 100G",
+      "DV SOAP 100",
+      "DOVE BEAUTY 100G",
+      "DOVE BAR 100"
+    ]
+  },
+  {
+    "product_id": "pears_soap_75g",
+    "canonical_name": "Pears Pure & Gentle Soap 75g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "PEARS 75G",
+      "PEARS SOAP 75G",
+      "PRS SOAP 75",
+      "PEARS GNT 75G"
+    ]
+  },
+  {
+    "product_id": "santoor_soap_100g",
+    "canonical_name": "Santoor Sandalwood Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Wipro",
+    "common_aliases": [
+      "SANTOOR 100G",
+      "SANTOOR SOAP 100G",
+      "SNT SOAP 100",
+      "SANTOOR 100GM"
+    ]
+  },
+  {
+    "product_id": "cinthol_soap_100g",
+    "canonical_name": "Cinthol Confidence Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Godrej",
+    "common_aliases": [
+      "CINTHOL 100G",
+      "CINTHOL SOAP 100G",
+      "CNTHL SOAP 100",
+      "CINTHOL 100GM"
+    ]
+  },
+  {
+    "product_id": "godrej_no1_soap_100g",
+    "canonical_name": "Godrej No.1 Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Godrej",
+    "common_aliases": [
+      "GODREJ NO1 100G",
+      "GDJ NO.1 100G",
+      "GODREJ 1 SOAP 100",
+      "GDJ NO 1 100"
+    ]
+  },
+  {
+    "product_id": "hamam_soap_100g",
+    "canonical_name": "Hamam Soap 100g",
+    "hsn_code": "3401",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "HAMAM 100G",
+      "HAMAM SOAP 100G",
+      "HMM SOAP 100",
+      "HAMAM 100GM"
+    ]
+  },
+  {
+    "product_id": "parachute_oil_200ml",
+    "canonical_name": "Parachute Coconut Oil 200ml",
+    "hsn_code": "1513",
+    "gst_rate": 5,
+    "category": "personal_care",
+    "brand": "Marico",
+    "common_aliases": [
+      "PARACHUTE 200ML",
+      "PCH OIL 200ML",
+      "PARACHUT CNT OIL 200",
+      "PCH 200ML",
+      "PARCHT OIL 200"
+    ]
+  },
+  {
+    "product_id": "parachute_oil_500ml",
+    "canonical_name": "Parachute Coconut Oil 500ml",
+    "hsn_code": "1513",
+    "gst_rate": 5,
+    "category": "personal_care",
+    "brand": "Marico",
+    "common_aliases": [
+      "PARACHUTE 500ML",
+      "PCH OIL 500ML",
+      "PARACHUT CNT OIL 500",
+      "PCH 500ML"
+    ]
+  },
+  {
+    "product_id": "parachute_oil_1l",
+    "canonical_name": "Parachute Coconut Oil 1L",
+    "hsn_code": "1513",
+    "gst_rate": 5,
+    "category": "personal_care",
+    "brand": "Marico",
+    "common_aliases": [
+      "PARACHUTE 1L",
+      "PCH OIL 1LTR",
+      "PARACHUT CNT OIL 1L",
+      "PCH 1LTR"
+    ]
+  },
+  {
+    "product_id": "dabur_amla_oil_200ml",
+    "canonical_name": "Dabur Amla Hair Oil 200ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Dabur",
+    "common_aliases": [
+      "DABUR AMLA 200ML",
+      "DB AMLA OIL 200",
+      "DABUR AMLA H/OIL 200",
+      "DBR AMLA 200ML"
+    ]
+  },
+  {
+    "product_id": "dabur_amla_oil_100ml",
+    "canonical_name": "Dabur Amla Hair Oil 100ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Dabur",
+    "common_aliases": [
+      "DABUR AMLA 100ML",
+      "DB AMLA OIL 100",
+      "DABUR AMLA H/OIL 100",
+      "DBR AMLA 100ML"
+    ]
+  },
+  {
+    "product_id": "bajaj_almond_100ml",
+    "canonical_name": "Bajaj Almond Drops Hair Oil 100ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Bajaj",
+    "common_aliases": [
+      "BAJAJ ALMOND 100ML",
+      "BJJ ALMND OIL 100",
+      "BAJAJ ALMD 100ML",
+      "ALMND DROPS 100ML"
+    ]
+  },
+  {
+    "product_id": "vatika_oil_200ml",
+    "canonical_name": "Dabur Vatika Enriched Coconut Hair Oil 200ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Dabur",
+    "common_aliases": [
+      "VATIKA 200ML",
+      "VATIKA OIL 200ML",
+      "VTK OIL 200",
+      "DABUR VATIKA 200ML"
+    ]
+  },
+  {
+    "product_id": "h_s_cool_menthol_200ml",
+    "canonical_name": "Head & Shoulders Cool Menthol Shampoo 200ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "H&S 200ML",
+      "HEAD SHLDR 200ML",
+      "H S COOL 200ML",
+      "HEAD & SHLDR 200",
+      "H&S COOL 200ML"
+    ]
+  },
+  {
+    "product_id": "h_s_smooth_200ml",
+    "canonical_name": "Head & Shoulders Smooth & Silky Shampoo 200ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "H&S SMOOTH 200ML",
+      "HEAD SHLDR SMTH 200",
+      "H S SMOOTH 200ML",
+      "H&S SMT 200ML"
+    ]
+  },
+  {
+    "product_id": "clinic_plus_175ml",
+    "canonical_name": "Clinic Plus Strong & Long Shampoo 175ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "CLINIC PLUS 175ML",
+      "CLN PLUS 175ML",
+      "CLINIC+ 175ML",
+      "CLINC PLUS 175G"
+    ]
+  },
+  {
+    "product_id": "pantene_175ml",
+    "canonical_name": "Pantene Silky Smooth Shampoo 175ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "PANTENE 175ML",
+      "PNTNE SHMP 175ML",
+      "PANTENE SLK 175",
+      "PNTNE 175ML"
+    ]
+  },
+  {
+    "product_id": "dove_shampoo_180ml",
+    "canonical_name": "Dove Damage Therapy Shampoo 180ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "DOVE SHAMPOO 180ML",
+      "DOVE SHP 180ML",
+      "DV SHMP 180",
+      "DOVE 180ML SHP"
+    ]
+  },
+  {
+    "product_id": "sunsilk_180ml",
+    "canonical_name": "Sunsilk Thick & Long Shampoo 180ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "SUNSILK 180ML",
+      "SNSLK 180ML",
+      "SUNSILK SHP 180",
+      "SUNSLK 180ML"
+    ]
+  },
+  {
+    "product_id": "garnier_fructis_175ml",
+    "canonical_name": "Garnier Fructis Strengthening Shampoo 175ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "L'Oreal",
+    "common_aliases": [
+      "GARNIER 175ML",
+      "GRNR FRUCTIS 175ML",
+      "GARNIER FRCTS 175",
+      "GRNR 175ML"
+    ]
+  },
+  {
+    "product_id": "himalaya_shampoo_200ml",
+    "canonical_name": "Himalaya Anti-Dandruff Shampoo 200ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Himalaya",
+    "common_aliases": [
+      "HIMALAYA SHP 200ML",
+      "HIM ANTI-DNDRF 200",
+      "HML SHMP 200ML",
+      "HIMALAYA 200ML SHP"
+    ]
+  },
+  {
+    "product_id": "axe_deo_150ml",
+    "canonical_name": "Axe Dark Temptation Body Spray 150ml",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "AXE 150ML",
+      "AXE DEO 150ML",
+      "AXE DARK 150",
+      "AX BODY SPRAY 150ML"
+    ]
+  },
+  {
+    "product_id": "fogg_deo_120ml",
+    "canonical_name": "Fogg Black Collection Body Spray 120ml",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Vini Cosmetics",
+    "common_aliases": [
+      "FOGG 120ML",
+      "FOGG DEO 120ML",
+      "FOGG BLACK 120",
+      "FGG 120ML"
+    ]
+  },
+  {
+    "product_id": "vaseline_lotion_200ml",
+    "canonical_name": "Vaseline Intensive Care Body Lotion 200ml",
+    "hsn_code": "3304",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "VASELINE 200ML",
+      "VSL LOTION 200ML",
+      "VASELINE LOTN 200",
+      "VSLNE 200ML"
+    ]
+  },
+  {
+    "product_id": "nivea_soft_200ml",
+    "canonical_name": "Nivea Soft Moisturising Cream 200ml",
+    "hsn_code": "3304",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Beiersdorf",
+    "common_aliases": [
+      "NIVEA 200ML",
+      "NIVEA SOFT 200ML",
+      "NVEA CRME 200",
+      "NIVA SOFT 200ML"
+    ]
+  },
+  {
+    "product_id": "fair_lovely_50g",
+    "canonical_name": "Glow & Lovely Cream 50g",
+    "hsn_code": "3304",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "FAIR LOVELY 50G",
+      "GLOW LOVELY 50G",
+      "F&L 50G",
+      "FAIR & LOVELY 50G",
+      "GL CREAM 50G"
+    ]
+  },
+  {
+    "product_id": "ponds_cold_cream_100g",
+    "canonical_name": "Ponds Cold Cream 100g",
+    "hsn_code": "3304",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "PONDS 100G",
+      "PONDS CREAM 100G",
+      "PND CC 100G",
+      "POND'S COLD CRM 100"
+    ]
+  },
+  {
+    "product_id": "lakme_facewash_50ml",
+    "canonical_name": "Lakme Blush & Glow Facewash 50ml",
+    "hsn_code": "3304",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "LAKME FWSH 50ML",
+      "LAKME FACE WASH 50",
+      "LKM FW 50ML",
+      "LAKME 50ML FW"
+    ]
+  },
+  {
+    "product_id": "wild_stone_deo_150ml",
+    "canonical_name": "Wild Stone Code Perfume Body Spray 150ml",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "McNroe",
+    "common_aliases": [
+      "WILD STONE 150ML",
+      "WLD STN DEO 150",
+      "WILD STONE DEO 150ML",
+      "WS CODE 150ML"
+    ]
+  },
+  {
+    "product_id": "tresemme_185ml",
+    "canonical_name": "TRESemme Smooth & Shine Shampoo 185ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "TRESEMME 185ML",
+      "TRESM SHMP 185ML",
+      "TRESEMME SHP 185",
+      "TRE 185ML"
+    ]
+  },
+  {
+    "product_id": "old_spice_150ml",
+    "canonical_name": "Old Spice Classic Body Spray 150ml",
+    "hsn_code": "3307",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "P&G",
+    "common_aliases": [
+      "OLD SPICE 150ML",
+      "OLD SPC 150ML",
+      "OSD DEO 150",
+      "OLD SPICE DEO 150ML"
+    ]
+  },
+  {
+    "product_id": "brylcreem_125ml",
+    "canonical_name": "Brylcreem Hair Cream 125ml",
+    "hsn_code": "3305",
+    "gst_rate": 18,
+    "category": "personal_care",
+    "brand": "Unilever",
+    "common_aliases": [
+      "BRYLCREEM 125ML",
+      "BRYL CRM 125ML",
+      "BRYLCREAM 125",
+      "BRLCRM 125ML"
+    ]
+  },
+  {
+    "product_id": "coke_200ml",
+    "canonical_name": "Coca-Cola 200ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "COKE 200ML",
+      "COCA COLA 200ML",
+      "CC 200ML",
+      "COKE 200",
+      "COLD DRINK 200"
+    ]
+  },
+  {
+    "product_id": "coke_500ml",
+    "canonical_name": "Coca-Cola 500ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "COKE 500ML",
+      "COCA COLA 500ML",
+      "CC 500ML",
+      "COKE 500",
+      "COKE BOTTLE 500"
+    ]
+  },
+  {
+    "product_id": "coke_600ml",
+    "canonical_name": "Coca-Cola 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "COKE 600ML",
+      "COCA COLA 600ML",
+      "CC 600ML",
+      "COKE 600"
+    ]
+  },
+  {
+    "product_id": "coke_1l",
+    "canonical_name": "Coca-Cola 1L",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "COKE 1L",
+      "COCA COLA 1LTR",
+      "CC 1L",
+      "COKE 1LTR"
+    ]
+  },
+  {
+    "product_id": "pepsi_250ml",
+    "canonical_name": "Pepsi 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "PEPSI 250ML",
+      "PEPSI COLD 250",
+      "PP 250ML",
+      "PEPSI 250",
+      "PEPCI 250ML"
+    ]
+  },
+  {
+    "product_id": "pepsi_600ml",
+    "canonical_name": "Pepsi 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "PEPSI 600ML",
+      "PEPSI COLD 600",
+      "PP 600ML",
+      "PEPSI 600"
+    ]
+  },
+  {
+    "product_id": "sprite_250ml",
+    "canonical_name": "Sprite 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "SPRITE 250ML",
+      "SPRT 250ML",
+      "SPRITE 250",
+      "SPT 250ML",
+      "SPRITE COLD 250"
+    ]
+  },
+  {
+    "product_id": "sprite_500ml",
+    "canonical_name": "Sprite 500ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "SPRITE 500ML",
+      "SPRT 500ML",
+      "SPRITE 500",
+      "SPT 500ML"
+    ]
+  },
+  {
+    "product_id": "thums_up_300ml",
+    "canonical_name": "Thums Up 300ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "THUMS UP 300ML",
+      "THUMBS UP 300",
+      "THMS UP 300ML",
+      "TU 300ML",
+      "THMSUP 300"
+    ]
+  },
+  {
+    "product_id": "thums_up_600ml",
+    "canonical_name": "Thums Up 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "THUMS UP 600ML",
+      "THUMBS UP 600",
+      "THMS UP 600ML",
+      "TU 600ML"
+    ]
+  },
+  {
+    "product_id": "limca_250ml",
+    "canonical_name": "Limca 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "LIMCA 250ML",
+      "LIMCA 250",
+      "LMC 250ML",
+      "LIMICA 250"
+    ]
+  },
+  {
+    "product_id": "limca_600ml",
+    "canonical_name": "Limca 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "LIMCA 600ML",
+      "LIMCA 600",
+      "LMC 600ML"
+    ]
+  },
+  {
+    "product_id": "fanta_250ml",
+    "canonical_name": "Fanta Orange 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "FANTA 250ML",
+      "FNTA 250ML",
+      "FANTA ORG 250",
+      "FANTA 250"
+    ]
+  },
+  {
+    "product_id": "mountain_dew_600ml",
+    "canonical_name": "Mountain Dew 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "MOUNTAIN DEW 600ML",
+      "MTN DEW 600",
+      "MNTAIN DEW 600ML",
+      "MT DEW 600"
+    ]
+  },
+  {
+    "product_id": "mirinda_600ml",
+    "canonical_name": "Mirinda Orange 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "MIRINDA 600ML",
+      "MRINDA 600ML",
+      "MRD 600ML",
+      "MIRINDA ORG 600"
+    ]
+  },
+  {
+    "product_id": "7up_600ml",
+    "canonical_name": "7Up 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "7UP 600ML",
+      "SEVEN UP 600ML",
+      "7 UP 600",
+      "7UP COLD 600"
+    ]
+  },
+  {
+    "product_id": "maaza_250ml",
+    "canonical_name": "Maaza Mango Drink 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "MAAZA 250ML",
+      "MAZA 250ML",
+      "MAAZA MANGO 250",
+      "MZA 250ML",
+      "MAAZA 250"
+    ]
+  },
+  {
+    "product_id": "maaza_600ml",
+    "canonical_name": "Maaza Mango Drink 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "MAAZA 600ML",
+      "MAZA 600ML",
+      "MAAZA MANGO 600",
+      "MZA 600ML"
+    ]
+  },
+  {
+    "product_id": "frooti_200ml",
+    "canonical_name": "Frooti Fresh N Juicy Mango Drink 200ml",
+    "hsn_code": "2202",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Parle Agro",
+    "common_aliases": [
+      "FROOTI 200ML",
+      "FRUTI 200ML",
+      "FROOTI MANGO 200",
+      "FRT 200ML",
+      "FROOTI 200"
+    ]
+  },
+  {
+    "product_id": "frooti_500ml",
+    "canonical_name": "Frooti Fresh N Juicy Mango Drink 500ml",
+    "hsn_code": "2202",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Parle Agro",
+    "common_aliases": [
+      "FROOTI 500ML",
+      "FRUTI 500ML",
+      "FROOTI MANGO 500",
+      "FRT 500ML"
+    ]
+  },
+  {
+    "product_id": "appy_fizz_250ml",
+    "canonical_name": "Appy Fizz Sparkling Apple Drink 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Parle Agro",
+    "common_aliases": [
+      "APPY FIZZ 250ML",
+      "APPY 250ML",
+      "APP FIZZ 250",
+      "APPI FIZZ 250ML"
+    ]
+  },
+  {
+    "product_id": "slice_mango_600ml",
+    "canonical_name": "Slice Mango Drink 600ml",
+    "hsn_code": "2202",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "SLICE 600ML",
+      "SLICE MANGO 600",
+      "SLC 600ML",
+      "SLICE MNGO 600ML"
+    ]
+  },
+  {
+    "product_id": "minute_maid_1l",
+    "canonical_name": "Minute Maid Pulpy Orange 1L",
+    "hsn_code": "2009",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "MINUTE MAID 1L",
+      "MIN MAID 1LTR",
+      "MM ORG 1L",
+      "MINUTE MAID 1LTR"
+    ]
+  },
+  {
+    "product_id": "tropicana_orange_1l",
+    "canonical_name": "Tropicana Orange 100% Juice 1L",
+    "hsn_code": "2009",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "TROPICANA 1L",
+      "TROP ORG 1LTR",
+      "TRPCNA 1L",
+      "TROPICANA ORANGE 1L"
+    ]
+  },
+  {
+    "product_id": "real_orange_1l",
+    "canonical_name": "Dabur Real Orange Juice 1L",
+    "hsn_code": "2009",
+    "gst_rate": 12,
+    "category": "beverages",
+    "brand": "Dabur",
+    "common_aliases": [
+      "REAL JUICE 1L",
+      "DABUR REAL 1LTR",
+      "REAL ORG 1L",
+      "DBR REAL 1L"
+    ]
+  },
+  {
+    "product_id": "red_bull_250ml",
+    "canonical_name": "Red Bull Energy Drink 250ml",
+    "hsn_code": "2202",
+    "gst_rate": 28,
+    "category": "beverages",
+    "brand": "Red Bull",
+    "common_aliases": [
+      "RED BULL 250ML",
+      "RD BULL 250",
+      "REDBULL 250ML",
+      "RB 250ML"
+    ]
+  },
+  {
+    "product_id": "kinley_water_1l",
+    "canonical_name": "Kinley Packaged Drinking Water 1L",
+    "hsn_code": "2201",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Coca-Cola",
+    "common_aliases": [
+      "KINLEY 1L",
+      "KINLEY WATER 1LTR",
+      "KINLY 1L",
+      "KINLEY 1LTR"
+    ]
+  },
+  {
+    "product_id": "bisleri_water_1l",
+    "canonical_name": "Bisleri Packaged Drinking Water 1L",
+    "hsn_code": "2201",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Bisleri",
+    "common_aliases": [
+      "BISLERI 1L",
+      "BISLERI WATER 1LTR",
+      "BSLRI 1L",
+      "BISLERI 1LTR"
+    ]
+  },
+  {
+    "product_id": "aquafina_1l",
+    "canonical_name": "Aquafina Drinking Water 1L",
+    "hsn_code": "2201",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "PepsiCo",
+    "common_aliases": [
+      "AQUAFINA 1L",
+      "AQUAFINA WATER 1LTR",
+      "AQUAFNA 1L",
+      "AQFNA 1L"
+    ]
+  },
+  {
+    "product_id": "horlicks_500g",
+    "canonical_name": "Horlicks Classic Malt Drink 500g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Unilever",
+    "common_aliases": [
+      "HORLICKS 500G",
+      "HRLCKS 500G",
+      "HORLICKS MALT 500",
+      "HORLX 500G",
+      "HORLICKS 500GM"
+    ]
+  },
+  {
+    "product_id": "bournvita_500g",
+    "canonical_name": "Cadbury Bournvita 500g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Cadbury",
+    "common_aliases": [
+      "BOURNVITA 500G",
+      "BRNVITA 500G",
+      "BOURNVITA CHOC 500",
+      "BNV 500G",
+      "BRNVT 500G"
+    ]
+  },
+  {
+    "product_id": "complan_500g",
+    "canonical_name": "Complan Nutrition Drink 500g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Heinz",
+    "common_aliases": [
+      "COMPLAN 500G",
+      "CMPLN 500G",
+      "COMPLAN DRINK 500",
+      "CMPLAN 500G"
+    ]
+  },
+  {
+    "product_id": "boost_500g",
+    "canonical_name": "Boost Sports Drink 500g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Unilever",
+    "common_aliases": [
+      "BOOST 500G",
+      "BST 500G",
+      "BOOST SPORTS 500",
+      "BOOST DRINK 500G"
+    ]
+  },
+  {
+    "product_id": "milo_400g",
+    "canonical_name": "Nestle Milo 400g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Nestle",
+    "common_aliases": [
+      "MILO 400G",
+      "NESTLE MILO 400",
+      "MLO 400G",
+      "MILO CHOC 400G"
+    ]
+  },
+  {
+    "product_id": "ovaltine_400g",
+    "canonical_name": "Ovaltine Classic 400g",
+    "hsn_code": "1901",
+    "gst_rate": 18,
+    "category": "beverages",
+    "brand": "Associated British Foods",
+    "common_aliases": [
+      "OVALTINE 400G",
+      "OVLTN 400G",
+      "OVALTINE CLASSIC 400",
+      "OVLTN 400G"
+    ]
+  },
+  {
+    "product_id": "brooke_bond_500g",
+    "canonical_name": "Brooke Bond Red Label Tea 500g",
+    "hsn_code": "0902",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Unilever",
+    "common_aliases": [
+      "BROOKE BOND 500G",
+      "BB RED LABEL 500",
+      "RED LABEL 500G",
+      "BRK BOND 500G",
+      "RED LBL TEA 500"
+    ]
+  },
+  {
+    "product_id": "tata_tea_gold_500g",
+    "canonical_name": "Tata Tea Gold 500g",
+    "hsn_code": "0902",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Tata",
+    "common_aliases": [
+      "TATA TEA 500G",
+      "TATA GOLD TEA 500",
+      "TTA TEA GLD 500G",
+      "TATA TEA GOLD 500"
+    ]
+  },
+  {
+    "product_id": "tata_tea_gold_250g",
+    "canonical_name": "Tata Tea Gold 250g",
+    "hsn_code": "0902",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Tata",
+    "common_aliases": [
+      "TATA TEA 250G",
+      "TATA GOLD TEA 250",
+      "TTA TEA GLD 250G"
+    ]
+  },
+  {
+    "product_id": "wagh_bakri_tea_500g",
+    "canonical_name": "Wagh Bakri Premium Tea 500g",
+    "hsn_code": "0902",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Wagh Bakri",
+    "common_aliases": [
+      "WAGH BAKRI 500G",
+      "WB TEA 500G",
+      "WAGH BAKRI TEA 500",
+      "WGH BKR 500G"
+    ]
+  },
+  {
+    "product_id": "nescafe_classic_100g",
+    "canonical_name": "Nescafe Classic Instant Coffee 100g",
+    "hsn_code": "2101",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Nestle",
+    "common_aliases": [
+      "NESCAFE 100G",
+      "NESCAFE CLASSIC 100G",
+      "NSCFE CLS 100G",
+      "NESCAFE INST 100"
+    ]
+  },
+  {
+    "product_id": "nescafe_classic_50g",
+    "canonical_name": "Nescafe Classic Instant Coffee 50g",
+    "hsn_code": "2101",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Nestle",
+    "common_aliases": [
+      "NESCAFE 50G",
+      "NESCAFE CLASSIC 50G",
+      "NSCFE CLS 50G",
+      "NESCAFE INST 50"
+    ]
+  },
+  {
+    "product_id": "bru_instant_50g",
+    "canonical_name": "Bru Instant Coffee 50g",
+    "hsn_code": "2101",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Unilever",
+    "common_aliases": [
+      "BRU 50G",
+      "BRU COFFEE 50G",
+      "BRU INST 50G",
+      "BRU 50GM"
+    ]
+  },
+  {
+    "product_id": "bru_gold_50g",
+    "canonical_name": "Bru Gold Premium Coffee 50g",
+    "hsn_code": "2101",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Unilever",
+    "common_aliases": [
+      "BRU GOLD 50G",
+      "BRU PREM 50G",
+      "BRU GLD 50G",
+      "BRU GOLD COFFEE 50"
+    ]
+  },
+  {
+    "product_id": "fortune_sunflower_1l",
+    "canonical_name": "Fortune Sunflower Oil 1L",
+    "hsn_code": "1512",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Adani Wilmar",
+    "common_aliases": [
+      "FORTUNE OIL 1L",
+      "FRTN SFL OIL 1L",
+      "FORTUNE SUNFL 1LTR",
+      "FORTUNE 1L OIL"
+    ]
+  },
+  {
+    "product_id": "saffola_gold_1l",
+    "canonical_name": "Saffola Gold Pro Healthy Lifestyle Edible Oil 1L",
+    "hsn_code": "1512",
+    "gst_rate": 5,
+    "category": "beverages",
+    "brand": "Marico",
+    "common_aliases": [
+      "SAFFOLA GOLD 1L",
+      "SFFLA GLD 1LTR",
+      "SAFFOLA 1L",
+      "SFF GOLD 1LTR"
+    ]
+  },
+  {
+    "product_id": "tata_salt_1kg",
+    "canonical_name": "Tata Salt 1kg",
+    "hsn_code": "2501",
+    "gst_rate": 0,
+    "category": "beverages",
+    "brand": "Tata",
+    "common_aliases": [
+      "TATA SALT 1KG",
+      "TTA SLT 1KG",
+      "TATA SALT 1K",
+      "TT SALT 1KG",
+      "TATA NMK 1KG"
+    ]
+  }
+]
