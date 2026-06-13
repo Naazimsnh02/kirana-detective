@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import time
 import threading
+import types
 from pathlib import Path
 from typing import Tuple
 
@@ -14,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 AGENT_NAME = "Invoice_Extractor"
 AGENT_VERSION = "1.0.0"
-MODEL_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
+MODEL_REPO = "ankurkaul17/minicpm-v-4.6-pdd-gguf"  # GGUF Q4_K_M via llama-cpp-python
 
 _MAX_FILE_BYTES = 20 * 1024 * 1024  # 20 MB
 _ALLOWED_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
@@ -130,114 +132,56 @@ def _first_complete_json_end(text: str) -> int:
     return -1
 
 
-def _resolve_eos_ids(processor) -> list[int]:
-    """Correct stop-token ids for the chat format: <|im_end|> first, then fallbacks."""
-    tokenizer = getattr(processor, "tokenizer", processor)
-    ids: list[int] = []
-    for tok in ("<|im_end|>", "<|endoftext|>"):
-        try:
-            tid = tokenizer.convert_tokens_to_ids(tok)
-        except Exception:
-            tid = None
-        if isinstance(tid, int) and tid >= 0 and tid not in ids:
-            ids.append(tid)
-    eos = getattr(tokenizer, "eos_token_id", None)
-    if isinstance(eos, int) and eos >= 0 and eos not in ids:
-        ids.append(eos)
-    return ids
+def patch_vision_llm(llm) -> None:
+    """Patch a Llama instance to preserve multimodal state for hybrid SSM+attention models.
 
+    MiniCPM-V 4.6 is a hybrid model. MTMDChatHandler pre-evaluates the full
+    prompt (including image embeddings) into the recurrent/KV state, then
+    create_completion() calls generate() with those same tokens. For hybrid
+    models, generate()'s prefix-match check always fails — kv_cache_seq_rm()
+    cannot do partial removal — so it resets the entire state, wiping the image
+    embeddings before the first output token is produced.
 
-def _make_json_stopper(processor, prompt_len: int):
-    """StoppingCriteria that halts once a full JSON object has been generated.
-
-    The fine-tuned model frequently runs to max_new_tokens emitting junk after
-    the answer (~6 min/image on CPU). Stopping at the first complete object
-    keeps output clean and cuts latency dramatically.
+    Fix: when n_tokens >= len(tokens), the prompt is already fully cached;
+    call generate() with tokens=[], reset=False to continue from cached state.
+    Patching at the instance level leaves all text-only Llama instances unaffected.
     """
-    from transformers import StoppingCriteria
+    orig_fn = getattr(llm.generate, "__func__", llm.generate)
 
-    tokenizer = getattr(processor, "tokenizer", processor)
+    def _patched(self, tokens, reset=True, **kwargs):
+        if reset and len(tokens) > 0 and getattr(self, "n_tokens", 0) >= len(tokens):
+            return orig_fn(self, [], reset=False, **kwargs)
+        return orig_fn(self, tokens, reset=reset, **kwargs)
 
-    class _JSONComplete(StoppingCriteria):
-        def __call__(self, input_ids, scores, **kwargs) -> bool:
-            gen = input_ids[0, prompt_len:]
-            text = tokenizer.decode(gen, skip_special_tokens=True)
-            return _first_complete_json_end(text) != -1
-
-    return _JSONComplete()
+    llm.generate = types.MethodType(_patched, llm)
+    logger.info("Applied hybrid-model generate() patch to vision Llama instance")
 
 
 def _call_llm_with_image(llm, image_bytes: bytes, prompt: str) -> str:
-    """Call MiniCPM-V 4.6 through the current processor + generate API."""
+    """Run vision inference via llama-cpp-python GGUF model."""
     import io
-    import torch
     from PIL import Image as PILImage
-    from transformers import StoppingCriteriaList
 
-    model, processor = llm
-    image = PILImage.open(io.BytesIO(image_bytes)).convert("RGB")
-
-    messages = [{
-        "role": "user",
-        "content": [
-            {"type": "image", "image": image},
-            {"type": "text", "text": prompt},
-        ],
-    }]
-    downsample_mode = "16x"
     try:
-        inputs = processor.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_dict=True,
-            return_tensors="pt",
-            downsample_mode=downsample_mode,
-            max_slice_nums=36,
-        )
-    except TypeError:
-        inputs = processor.apply_chat_template(
-            messages,
-            tokenize=True,
-            add_generation_prompt=True,
-            return_dict=True,
-            return_tensors="pt",
-        )
-        downsample_mode = None
+        fmt = (PILImage.open(io.BytesIO(image_bytes)).format or "JPEG").upper()
+        mime = "image/png" if fmt == "PNG" else "image/jpeg"
+    except Exception:
+        mime = "image/jpeg"
 
-    inputs = inputs.to(model.device)
-    prompt_len = inputs["input_ids"].shape[-1]
-    generate_kwargs = {
-        **inputs,
-        "max_new_tokens": 2048,
-        "do_sample": False,
-        "stopping_criteria": StoppingCriteriaList([
-            _make_json_stopper(processor, prompt_len)
-        ]),
-    }
-    # The merged model's config.json sets eos_token_id to <|endoftext|> (248044),
-    # but the chat format ends turns with <|im_end|>, so generation never stops on
-    # its own and runs to max_new_tokens. Pass the correct stop tokens explicitly.
-    eos_ids = _resolve_eos_ids(processor)
-    if eos_ids:
-        generate_kwargs["eos_token_id"] = eos_ids
-    if downsample_mode is not None:
-        generate_kwargs["downsample_mode"] = downsample_mode
-
-    with torch.inference_mode():
-        try:
-            generated_ids = model.generate(**generate_kwargs)
-        except TypeError:
-            generate_kwargs.pop("downsample_mode", None)
-            generated_ids = model.generate(**generate_kwargs)
-
-    generated_ids = generated_ids[:, prompt_len:]
-    decoded = processor.batch_decode(
-        generated_ids,
-        skip_special_tokens=True,
-        clean_up_tokenization_spaces=False,
+    data_url = f"data:{mime};base64,{base64.b64encode(image_bytes).decode()}"
+    response = llm.create_chat_completion(
+        messages=[{
+            "role": "user",
+            "content": [
+                {"type": "image_url", "image_url": {"url": data_url}},
+                {"type": "text", "text": prompt},
+            ],
+        }],
+        max_tokens=2048,
+        temperature=0.0,
+        stop=["<|im_end|>", "<|endoftext|>"],
     )
-    return decoded[0].strip()
+    return response["choices"][0]["message"]["content"].strip()
 
 
 def _extract_from_image(llm, image_bytes: bytes) -> Tuple[InvoiceJSON, list[str]]:

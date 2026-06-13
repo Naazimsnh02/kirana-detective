@@ -56,48 +56,84 @@ def load_models() -> None:
     class_names: List[str] = []
 
     try:
-        from huggingface_hub import hf_hub_download
+        from huggingface_hub import HfApi, hf_hub_download
         from llama_cpp import Llama
+        from llama_cpp.llama_chat_format import MiniCPMVChatHandler
         import onnxruntime as ort
+        from agents.invoice_extractor import patch_vision_llm
 
-        logger.info("Downloading vision model (MiniCPM-V 4.6 merged)…")
-        import os
-        import torch
-        from transformers import AutoProcessor
+        # ── Vision model: MiniCPM-V 4.6 GGUF ────────────────────────────────
+        # Fine-tuned GGUF (LLM part quantized to Q4_K_M via llama.cpp surgery).
+        # config.json fix applied during conversion: mtp_num_hidden_layers=0, block_count=24.
+        _VISION_GGUF_REPO = "ankurkaul17/minicpm-v-4.6-pdd-gguf"
+        # mmproj (vision encoder) — pre-uploaded from OpenBMB; unchanged by LLM fine-tuning.
+        _MMPROJ_REPO = "naazimsnh02/minicpm-v-4-6-indian-invoice-extraction"
+        _MMPROJ_FALLBACK_REPO = "openbmb/MiniCPM-V-4.6-gguf"
 
-        _BASE_REPO = "openbmb/MiniCPM-V-4.6"
-        _MERGED_REPO = "build-small-hackathon/minicpm-v-4-6-indian-invoice-extraction-merged"
-        _dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-        _device = "cuda" if torch.cuda.is_available() else "cpu"
+        _api = HfApi(token=_HF_TOKEN or None)
 
-        try:
-            from transformers import AutoModelForImageTextToText as _VisionModel
-        except ImportError:
-            from transformers import AutoModelForMultimodalLM as _VisionModel
+        logger.info("Discovering GGUF files in %s …", _VISION_GGUF_REPO)
+        _gguf_files = list(_api.list_repo_files(_VISION_GGUF_REPO, repo_type="model"))
 
-        # The merged repo is a fully-merged model (not a LoRA delta) — load it directly.
-        # Loading base + overlaying weights fails because the repos use different param naming.
-        logger.info("Loading merged vision model from %s …", _MERGED_REPO)
-        _model_kwargs = {
-            "trust_remote_code": True,
-            "torch_dtype": _dtype,
-        }
-        if _HF_TOKEN:
-            _model_kwargs["token"] = _HF_TOKEN
-        if torch.cuda.is_available():
-            _model_kwargs["device_map"] = "auto"
-        _vision_model = _VisionModel.from_pretrained(_MERGED_REPO, **_model_kwargs)
-        if not torch.cuda.is_available():
-            _vision_model.to(_device)
+        # Pick main LLM GGUF: prefer Q4_K_M, fall back through other quants
+        _model_file = None
+        for _quant in ("Q4_K_M", "Q5_K_M", "Q8_0", "Q4_0"):
+            _model_file = next(
+                (f for f in _gguf_files if _quant in f and f.endswith(".gguf") and "mmproj" not in f.lower()),
+                None,
+            )
+            if _model_file:
+                break
+        if not _model_file:
+            _model_file = next(
+                (f for f in _gguf_files if f.endswith(".gguf") and "mmproj" not in f.lower()), None
+            )
+        if not _model_file:
+            raise RuntimeError(f"No model GGUF found in {_VISION_GGUF_REPO}: {_gguf_files}")
 
-        _vision_model.eval()
-        _processor_kwargs = {"trust_remote_code": True}
-        if _HF_TOKEN:
-            _processor_kwargs["token"] = _HF_TOKEN
-        # Load processor from base repo — has complete preprocessor/chat-template configs.
-        _vision_processor = AutoProcessor.from_pretrained(_BASE_REPO, **_processor_kwargs)
-        vision_llm = (_vision_model, _vision_processor)
-        logger.info("Vision LLM ready (device=%s dtype=%s)", _device, _dtype)
+        logger.info("Downloading vision GGUF: %s/%s …", _VISION_GGUF_REPO, _model_file)
+        _model_path = hf_hub_download(
+            repo_id=_VISION_GGUF_REPO, filename=_model_file, token=_HF_TOKEN or None
+        )
+
+        # mmproj: check GGUF repo first, then pre-uploaded copy, then OpenBMB fallback
+        _mmproj_in_gguf = next(
+            (f for f in _gguf_files if "mmproj" in f.lower() and f.endswith(".gguf")), None
+        )
+        if _mmproj_in_gguf:
+            _mmproj_path = hf_hub_download(
+                repo_id=_VISION_GGUF_REPO, filename=_mmproj_in_gguf, token=_HF_TOKEN or None
+            )
+        else:
+            try:
+                _mmproj_path = hf_hub_download(
+                    repo_id=_MMPROJ_REPO, filename="mmproj.gguf", token=_HF_TOKEN or None
+                )
+            except Exception:
+                _fb_files = list(_api.list_repo_files(_MMPROJ_FALLBACK_REPO, repo_type="model"))
+                _fb_mmproj = next(
+                    (f for f in _fb_files if "mmproj" in f.lower() and f.endswith(".gguf")), None
+                )
+                if not _fb_mmproj:
+                    raise RuntimeError(
+                        f"No mmproj GGUF found in {_VISION_GGUF_REPO}, {_MMPROJ_REPO}, or {_MMPROJ_FALLBACK_REPO}"
+                    )
+                _mmproj_path = hf_hub_download(
+                    repo_id=_MMPROJ_FALLBACK_REPO, filename=_fb_mmproj, token=_HF_TOKEN or None
+                )
+
+        logger.info("Loading vision GGUF model …")
+        _chat_handler = MiniCPMVChatHandler(clip_model_path=_mmproj_path)
+        vision_llm = Llama(
+            model_path=_model_path,
+            chat_handler=_chat_handler,
+            n_ctx=4096,
+            n_threads=4,
+            verbose=False,
+        )
+        # Patch generate() to preserve image embeddings for this hybrid SSM model.
+        patch_vision_llm(vision_llm)
+        logger.info("Vision LLM ready (GGUF Q4_K_M, hybrid-model patch applied)")
 
         logger.info("Downloading text model (MiniCPM5-1B)…")
         text_model_path = hf_hub_download(
