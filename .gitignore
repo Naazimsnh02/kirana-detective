@@ -44,3 +44,4 @@ venv/
 
 # Local diagnostic logs
 samples/diag_*_out*.txt
+*.png
