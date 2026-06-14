@@ -340,10 +340,58 @@
       color: var(--color-muted); margin-bottom: 10px;
     }
 
+    /* ── Features strip ─────────────────────────────────────── */
+    .features-strip {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+    .features-heading {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feature-item {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feature-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .feature-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+    .feature-desc {
+      font-size: 0.7rem;
+      color: var(--color-muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
     /* ── Responsive ─────────────────────────────────────────── */
     @media (max-width: 360px) {
       .card { padding: 16px; }
       .photo-grid { grid-template-columns: repeat(4, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -407,6 +455,56 @@
       <button class="btn btn-primary" id="runBtn" onclick="startAudit()">
         RUN AUDIT ▶
       </button>
+
+      <!-- Features -->
+      <div class="features-strip">
+        <div class="features-heading">What Kirana Detective checks</div>
+        <div class="features-grid">
+          <div class="feature-item">
+            <span class="feature-icon">🧾</span>
+            <div>
+              <div class="feature-label">Invoice Extraction</div>
+              <div class="feature-desc">AI reads line items, prices &amp; GST from any invoice image or PDF</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💰</span>
+            <div>
+              <div class="feature-label">Price Anomaly</div>
+              <div class="feature-desc">Flags items billed above your catalogue's market rate</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📦</span>
+            <div>
+              <div class="feature-label">Delivery Shortage</div>
+              <div class="feature-desc">Counts items in delivery photos using YOLO vision model</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔁</span>
+            <div>
+              <div class="feature-label">Duplicate Charges</div>
+              <div class="feature-desc">Detects repeated line items charged more than once</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📊</span>
+            <div>
+              <div class="feature-label">GST Mismatch</div>
+              <div class="feature-desc">Verifies GST rate applied matches the correct tax slab</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📋</span>
+            <div>
+              <div class="feature-label">Savings Report</div>
+              <div class="feature-desc">Summarises total leakage &amp; gives numbered action items</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div><!-- /screen-upload -->
 
 
