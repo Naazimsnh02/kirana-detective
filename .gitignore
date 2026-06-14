@@ -42,6 +42,12 @@ tmp/
 .venv/
 venv/
 
+# Remotion video project
+video/node_modules/
+video/out/
+
 # Local diagnostic logs
 samples/diag_*_out*.txt
 *.png
+*.mp4
+video/

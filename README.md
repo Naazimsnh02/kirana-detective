@@ -34,7 +34,10 @@ tags:
 
 *Find where money is being lost — in under 60 seconds*
 
-[![HF Space](https://img.shields.io/badge/🤗%20Space-Kirana%20Detective-blue)](https://huggingface.co/spaces/build-small-hackathon/kirana-detective)
+[![Try It Live](https://img.shields.io/badge/🤗%20Try%20It-Live%20Demo-blue)](https://huggingface.co/spaces/build-small-hackathon/kirana-detective)
+[![Watch Demo](https://img.shields.io/badge/▶%20Watch-Demo-red)](https://youtu.be/8TVZP4sfesI)
+[![Blog Post](https://img.shields.io/badge/📝%20Blog-How%20I%20Built%20It-orange)](https://huggingface.co/blog/build-small-hackathon/kirana-detective)
+[![X Post](https://img.shields.io/badge/𝕏-View%20Post-black)](https://x.com/naazimhussain02/status/2065966381657633161)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://python.org)
 [![Training: Modal](https://img.shields.io/badge/Training-Modal%20A10G-orange)](https://modal.com)
@@ -113,7 +116,7 @@ Agent 6 — MiniCPM5-1B generates rupee savings report + action items
 └──────────────────────────────────┘
 ```
 
-Every agent run is traced and logged for the **Sharing is Caring** badge.
+Every agent run is stored locally in SQLite for audit history.
 
 ---
 
@@ -225,27 +228,18 @@ Comfortably within the **Tiny Titan** ≤4B threshold. Zero cloud API calls — 
 | 🔌 Off the Grid | 100% local inference — MiniCPM-V (transformers) + MiniCPM5-1B (GGUF) + YOLO26n (ONNX) |
 | 🦙 Llama Champion | MiniCPM5-1B served via llama-cpp-python (GGUF Q4_K_M) |
 | 🎨 Off-Brand | Custom Gradio UI — rupee savings cards, colour-coded anomaly flags |
-| 📡 Sharing is Caring | Two public trace datasets: runtime audit traces per run + full Claude Code build sessions |
+| 📡 Sharing is Caring | Claude Code build sessions (11 JSONL sessions) published as a public trace dataset |
 | 📓 Field Notes | *"How I built an AI auditor for India's 12 million kirana stores"* |
 | 🏋️ Tiny Titan | ~2.38B total parameters — OCR + normalization + counting + report |
 
 ---
 
-## Sharing is Caring — Trace Datasets
-
-Two public datasets document everything that happened in this project:
-
-### 1. Runtime Audit Traces — `build-small-hackathon/kirana-detective-traces`
-
-Published automatically after every invoice audit run by [`tracer.py`](tracer.py). Each file records one complete pipeline execution — all six agents, inputs, outputs, and timings.
-
-### 2. Claude Code Build Sessions — `build-small-hackathon/kirana-detective-build-traces`
+## Sharing is Caring — Build Trace Dataset
 
 The 11 raw Claude Code (Sonnet 4.6) JSONL sessions used to design, code, debug, and document this entire project — from blank repo to hackathon submission. Viewable in HF Data Studio's native agent trace viewer.
 
 | Dataset | Contents | Format |
 |---|---|---|
-| [`build-small-hackathon/kirana-detective-traces`](https://huggingface.co/datasets/build-small-hackathon/kirana-detective-traces) | Per-audit runtime traces (6 agents per run) | JSONL, auto-published by app |
 | [`build-small-hackathon/kirana-detective-build-traces`](https://huggingface.co/datasets/build-small-hackathon/kirana-detective-build-traces) | 11 Claude Code build sessions · ~8.9 MB | Native JSONL trace viewer |
 
 To upload build traces:
@@ -297,9 +291,7 @@ kirana-detective/
 - **Product normalizer**: [build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer](https://huggingface.co/build-small-hackathon/minicpm5-1b-indian-fmcg-normalizer)
 - **Product detector**: [build-small-hackathon/yolo26n-indian-fmcg-detection](https://huggingface.co/build-small-hackathon/yolo26n-indian-fmcg-detection)
 - **Full model card**: [MODEL_CARD.md](MODEL_CARD.md)
-- **Runtime audit traces**: [build-small-hackathon/kirana-detective-traces](https://huggingface.co/datasets/build-small-hackathon/kirana-detective-traces)
 - **Build sessions (Claude Code)**: [build-small-hackathon/kirana-detective-build-traces](https://huggingface.co/datasets/build-small-hackathon/kirana-detective-build-traces)
-- **PRD**: [docs/kirana-detective-prd.md](docs/kirana-detective-prd.md)
 
 ---
 

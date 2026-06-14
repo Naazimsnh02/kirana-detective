@@ -114,22 +114,8 @@ class AgentTracer:
         # Persist to local SQLite first (fast, synchronous)
         storage.save_audit_run(audit_run_id, trace_json)
 
-        # Then push to HF Hub with retries
-        for attempt in range(MAX_RETRIES):
-            try:
-                self._publish_to_hf_hub(audit_run_id, entries)
-                storage.mark_trace_published(audit_run_id)
-                logger.info("Trace %s published to HF Hub", audit_run_id)
-                return
-            except Exception as e:
-                wait = BACKOFF_BASE_SECONDS ** (attempt + 1)
-                logger.warning(
-                    "Trace publish attempt %d/%d failed: %s — retrying in %ds",
-                    attempt + 1, MAX_RETRIES, e, wait,
-                )
-                time.sleep(wait)
-
-        logger.error("Trace %s: all %d publish attempts failed; stored locally only", audit_run_id, MAX_RETRIES)
+        # HF Hub publishing disabled — runtime trace dataset was not completed
+        logger.info("Trace %s stored locally (HF Hub publishing disabled)", audit_run_id)
 
     def _publish_to_hf_hub(self, audit_run_id: str, entries: List[AgentTraceEntry]) -> None:
         from huggingface_hub import HfApi, CommitOperationAdd
